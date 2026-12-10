@@ -1,0 +1,665 @@
+@prefix uax44: <https://hiltonroscoe.com/ns/gufo/uax44#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#clauses> a owl:Ontology ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dc:title "gUFO-Unicode Character Database clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration for UAX #44 revision 38. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+dcterms:license a owl:AnnotationProperty .
+
+uax44:Clause-1-introduction a cov:Clause ;
+    cov:clauseNumber "1-introduction" ;
+    cov:clauseTitle "1 Introduction" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-2-conformance a cov:Clause ;
+    cov:clauseNumber "2-conformance" ;
+    cov:clauseTitle "2 Conformance" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-2-1-simple-and-derived-properties a cov:Clause ;
+    cov:clauseNumber "2-1-simple-and-derived-properties" ;
+    cov:clauseTitle "2.1 Simple and Derived Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-2-1-1-simple-properties a cov:Clause ;
+    cov:clauseNumber "2-1-1-simple-properties" ;
+    cov:clauseTitle "2.1.1 Simple Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-2-1-2-derived-properties a cov:Clause ;
+    cov:clauseNumber "2-1-2-derived-properties" ;
+    cov:clauseTitle "2.1.2 Derived Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-2-1-3-properties-dependent-on-external-specifications a cov:Clause ;
+    cov:clauseNumber "2-1-3-properties-dependent-on-external-specifications" ;
+    cov:clauseTitle "2.1.3 Properties Dependent on External Specifications" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-2-2-use-of-default-values a cov:Clause ;
+    cov:clauseNumber "2-2-use-of-default-values" ;
+    cov:clauseTitle "2.2 Use of Default Values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-2-3-stability-of-releases a cov:Clause ;
+    cov:clauseNumber "2-3-stability-of-releases" ;
+    cov:clauseTitle "2.3 Stability of Releases" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-2-3-1-changes-to-properties-between-releases a cov:Clause ;
+    cov:clauseNumber "2-3-1-changes-to-properties-between-releases" ;
+    cov:clauseTitle "2.3.1 Changes to Properties Between Releases" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-2-3-2-obsolete-properties a cov:Clause ;
+    cov:clauseNumber "2-3-2-obsolete-properties" ;
+    cov:clauseTitle "2.3.2 Obsolete Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-2-3-3-deprecated-properties a cov:Clause ;
+    cov:clauseNumber "2-3-3-deprecated-properties" ;
+    cov:clauseTitle "2.3.3 Deprecated Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-2-3-4-stabilized-properties a cov:Clause ;
+    cov:clauseNumber "2-3-4-stabilized-properties" ;
+    cov:clauseTitle "2.3.4 Stabilized Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-2-3-5-provisional-properties a cov:Clause ;
+    cov:clauseNumber "2-3-5-provisional-properties" ;
+    cov:clauseTitle "2.3.5 Provisional Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-3-documentation a cov:Clause ;
+    cov:clauseNumber "3-documentation" ;
+    cov:clauseTitle "3 Documentation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-3-1-character-properties-in-the-standard a cov:Clause ;
+    cov:clauseNumber "3-1-character-properties-in-the-standard" ;
+    cov:clauseTitle "3.1 Character Properties in the Standard" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-3-2-the-character-property-model a cov:Clause ;
+    cov:clauseNumber "3-2-the-character-property-model" ;
+    cov:clauseTitle "3.2 The Character Property Model" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-3-3-nameslist-html a cov:Clause ;
+    cov:clauseNumber "3-3-nameslist-html" ;
+    cov:clauseTitle "3.3 NamesList.html" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-3-4-standardizedvariants-html a cov:Clause ;
+    cov:clauseNumber "3-4-standardizedvariants-html" ;
+    cov:clauseTitle "3.4 StandardizedVariants.html" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-3-5-emoji-variation-sequences a cov:Clause ;
+    cov:clauseNumber "3-5-emoji-variation-sequences" ;
+    cov:clauseTitle "3.5 Emoji Variation Sequences" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-3-6-unihan-and-uax-38 a cov:Clause ;
+    cov:clauseNumber "3-6-unihan-and-uax-38" ;
+    cov:clauseTitle "3.6 Unihan and UAX #38" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-3-7-utc-source-ideographs-and-uax-45 a cov:Clause ;
+    cov:clauseNumber "3-7-utc-source-ideographs-and-uax-45" ;
+    cov:clauseTitle "3.7 UTC-Source Ideographs and UAX #45" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-3-8-east-asian-scripts-and-uax-60 a cov:Clause ;
+    cov:clauseNumber "3-8-east-asian-scripts-and-uax-60" ;
+    cov:clauseTitle "3.8 East Asian Scripts and UAX #60" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-3-9-data-file-comments a cov:Clause ;
+    cov:clauseNumber "3-9-data-file-comments" ;
+    cov:clauseTitle "3.9 Data File Comments" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-3-10-obsolete-documentation-files a cov:Clause ;
+    cov:clauseNumber "3-10-obsolete-documentation-files" ;
+    cov:clauseTitle "3.10 Obsolete Documentation Files" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-data-files a cov:Clause ;
+    cov:clauseNumber "4-data-files" ;
+    cov:clauseTitle "4 Data Files" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-1-directory-structure a cov:Clause ;
+    cov:clauseNumber "4-1-directory-structure" ;
+    cov:clauseTitle "4.1 Directory Structure" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-1-1-ucd-files-proper a cov:Clause ;
+    cov:clauseNumber "4-1-1-ucd-files-proper" ;
+    cov:clauseTitle "4.1.1 UCD Files Proper" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-1-2-ucd-xml-files a cov:Clause ;
+    cov:clauseNumber "4-1-2-ucd-xml-files" ;
+    cov:clauseTitle "4.1.2 UCD XML Files" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-1-3-charts a cov:Clause ;
+    cov:clauseNumber "4-1-3-charts" ;
+    cov:clauseTitle "4.1.3 Charts" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-1-4-beta-review-considerations a cov:Clause ;
+    cov:clauseNumber "4-1-4-beta-review-considerations" ;
+    cov:clauseTitle "4.1.4 Beta Review Considerations" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-1-5-file-directory-differences-for-early-releases a cov:Clause ;
+    cov:clauseNumber "4-1-5-file-directory-differences-for-early-releases" ;
+    cov:clauseTitle "4.1.5 File Directory Differences for Early Releases" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-file-format-conventions a cov:Clause ;
+    cov:clauseNumber "4-2-file-format-conventions" ;
+    cov:clauseTitle "4.2 File Format Conventions" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-1-data-fields a cov:Clause ;
+    cov:clauseNumber "4-2-1-data-fields" ;
+    cov:clauseTitle "4.2.1 Data Fields" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-2-code-points-and-sequences a cov:Clause ;
+    cov:clauseNumber "4-2-2-code-points-and-sequences" ;
+    cov:clauseTitle "4.2.2 Code Points and Sequences" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-3-code-point-ranges a cov:Clause ;
+    cov:clauseNumber "4-2-3-code-point-ranges" ;
+    cov:clauseTitle "4.2.3 Code Point Ranges" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-4-comments a cov:Clause ;
+    cov:clauseNumber "4-2-4-comments" ;
+    cov:clauseTitle "4.2.4 Comments" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-5-code-point-labels a cov:Clause ;
+    cov:clauseNumber "4-2-5-code-point-labels" ;
+    cov:clauseTitle "4.2.5 Code Point Labels" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-6-multiple-properties-in-one-data-file a cov:Clause ;
+    cov:clauseNumber "4-2-6-multiple-properties-in-one-data-file" ;
+    cov:clauseTitle "4.2.6 Multiple Properties in One Data File" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-7-binary-property-values a cov:Clause ;
+    cov:clauseNumber "4-2-7-binary-property-values" ;
+    cov:clauseTitle "4.2.7 Binary Property Values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-8-multiple-values-for-properties a cov:Clause ;
+    cov:clauseNumber "4-2-8-multiple-values-for-properties" ;
+    cov:clauseTitle "4.2.8 Multiple Values for Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-9-default-values a cov:Clause ;
+    cov:clauseNumber "4-2-9-default-values" ;
+    cov:clauseTitle "4.2.9 Default Values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-9-1-complex-default-values a cov:Clause ;
+    cov:clauseNumber "4-2-9-1-complex-default-values" ;
+    cov:clauseTitle "4.2.9.1 Complex Default Values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-10-missing-conventions a cov:Clause ;
+    cov:clauseNumber "4-2-10-missing-conventions" ;
+    cov:clauseTitle "4.2.10 @missing Conventions" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-11-empty-fields a cov:Clause ;
+    cov:clauseNumber "4-2-11-empty-fields" ;
+    cov:clauseTitle "4.2.11 Empty Fields" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-12-text-encoding a cov:Clause ;
+    cov:clauseNumber "4-2-12-text-encoding" ;
+    cov:clauseTitle "4.2.12 Text Encoding" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-13-line-termination a cov:Clause ;
+    cov:clauseNumber "4-2-13-line-termination" ;
+    cov:clauseTitle "4.2.13 Line Termination" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-14-other-conventions a cov:Clause ;
+    cov:clauseNumber "4-2-14-other-conventions" ;
+    cov:clauseTitle "4.2.14 Other Conventions" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-2-15-other-file-formats a cov:Clause ;
+    cov:clauseNumber "4-2-15-other-file-formats" ;
+    cov:clauseTitle "4.2.15 Other File Formats" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-3-file-list a cov:Clause ;
+    cov:clauseNumber "4-3-file-list" ;
+    cov:clauseTitle "4.3 File List" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-4-zipped-files a cov:Clause ;
+    cov:clauseNumber "4-4-zipped-files" ;
+    cov:clauseTitle "4.4 Zipped Files" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-5-ucd-in-xml a cov:Clause ;
+    cov:clauseNumber "4-5-ucd-in-xml" ;
+    cov:clauseTitle "4.5 UCD in XML" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-5-1-uax-42 a cov:Clause ;
+    cov:clauseNumber "4-5-1-uax-42" ;
+    cov:clauseTitle "4.5.1 UAX #42" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-4-5-2-xml-file-list a cov:Clause ;
+    cov:clauseNumber "4-5-2-xml-file-list" ;
+    cov:clauseTitle "4.5.2 XML File List" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-properties a cov:Clause ;
+    cov:clauseNumber "5-properties" ;
+    cov:clauseTitle "5 Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-1-property-index a cov:Clause ;
+    cov:clauseNumber "5-1-property-index" ;
+    cov:clauseTitle "5.1 Property Index" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-2-about-the-property-table a cov:Clause ;
+    cov:clauseNumber "5-2-about-the-property-table" ;
+    cov:clauseTitle "5.2 About the Property Table" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-3-property-definitions a cov:Clause ;
+    cov:clauseNumber "5-3-property-definitions" ;
+    cov:clauseTitle "5.3 Property Definitions" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-3-1-derivation-of-indic-conjunct-break a cov:Clause ;
+    cov:clauseNumber "5-3-1-derivation-of-indic-conjunct-break" ;
+    cov:clauseTitle "5.3.1 Derivation of Indic_Conjunct_Break" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-4-derived-extracted-properties a cov:Clause ;
+    cov:clauseNumber "5-4-derived-extracted-properties" ;
+    cov:clauseTitle "5.4 Derived Extracted Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-5-contributory-properties a cov:Clause ;
+    cov:clauseNumber "5-5-contributory-properties" ;
+    cov:clauseTitle "5.5 Contributory Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-6-case-and-case-mapping a cov:Clause ;
+    cov:clauseNumber "5-6-case-and-case-mapping" ;
+    cov:clauseTitle "5.6 Case and Case Mapping" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-7-property-value-lists a cov:Clause ;
+    cov:clauseNumber "5-7-property-value-lists" ;
+    cov:clauseTitle "5.7 Property Value Lists" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-7-1-general-category-values a cov:Clause ;
+    cov:clauseNumber "5-7-1-general-category-values" ;
+    cov:clauseTitle "5.7.1 General Category Values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-7-2-bidirectional-class-values a cov:Clause ;
+    cov:clauseNumber "5-7-2-bidirectional-class-values" ;
+    cov:clauseTitle "5.7.2 Bidirectional Class Values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-7-3-character-decomposition-mapping a cov:Clause ;
+    cov:clauseNumber "5-7-3-character-decomposition-mapping" ;
+    cov:clauseTitle "5.7.3 Character Decomposition Mapping" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-7-4-canonical-combining-class-values a cov:Clause ;
+    cov:clauseNumber "5-7-4-canonical-combining-class-values" ;
+    cov:clauseTitle "5.7.4 Canonical Combining Class Values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-7-5-decompositions-and-normalization a cov:Clause ;
+    cov:clauseNumber "5-7-5-decompositions-and-normalization" ;
+    cov:clauseTitle "5.7.5 Decompositions and Normalization" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-7-6-properties-whose-values-are-sets-of-values a cov:Clause ;
+    cov:clauseNumber "5-7-6-properties-whose-values-are-sets-of-values" ;
+    cov:clauseTitle "5.7.6 Properties Whose Values Are Sets of Values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-8-property-and-property-value-aliases a cov:Clause ;
+    cov:clauseNumber "5-8-property-and-property-value-aliases" ;
+    cov:clauseTitle "5.8 Property and Property Value Aliases" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-8-1-property-aliases a cov:Clause ;
+    cov:clauseNumber "5-8-1-property-aliases" ;
+    cov:clauseTitle "5.8.1 Property Aliases" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-8-2-property-value-aliases a cov:Clause ;
+    cov:clauseNumber "5-8-2-property-value-aliases" ;
+    cov:clauseTitle "5.8.2 Property Value Aliases" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-9-matching-rules a cov:Clause ;
+    cov:clauseNumber "5-9-matching-rules" ;
+    cov:clauseTitle "5.9 Matching Rules" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-9-1-matching-numeric-property-values a cov:Clause ;
+    cov:clauseNumber "5-9-1-matching-numeric-property-values" ;
+    cov:clauseTitle "5.9.1 Matching Numeric Property Values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-9-2-matching-character-names a cov:Clause ;
+    cov:clauseNumber "5-9-2-matching-character-names" ;
+    cov:clauseTitle "5.9.2 Matching Character Names" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-9-3-matching-symbolic-values a cov:Clause ;
+    cov:clauseNumber "5-9-3-matching-symbolic-values" ;
+    cov:clauseTitle "5.9.3 Matching Symbolic Values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-10-invariants a cov:Clause ;
+    cov:clauseNumber "5-10-invariants" ;
+    cov:clauseTitle "5.10 Invariants" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-10-1-character-property-invariants a cov:Clause ;
+    cov:clauseNumber "5-10-1-character-property-invariants" ;
+    cov:clauseTitle "5.10.1 Character Property Invariants" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-10-2-ucd-file-format-invariants a cov:Clause ;
+    cov:clauseNumber "5-10-2-ucd-file-format-invariants" ;
+    cov:clauseTitle "5.10.2 UCD File Format Invariants" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-10-3-invariants-in-implementations a cov:Clause ;
+    cov:clauseNumber "5-10-3-invariants-in-implementations" ;
+    cov:clauseTitle "5.10.3 Invariants in Implementations" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-11-validation a cov:Clause ;
+    cov:clauseNumber "5-11-validation" ;
+    cov:clauseTitle "5.11 Validation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-11-1-enumerated-and-binary-properties a cov:Clause ;
+    cov:clauseNumber "5-11-1-enumerated-and-binary-properties" ;
+    cov:clauseTitle "5.11.1 Enumerated and Binary Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-11-2-canonical-combining-class-property a cov:Clause ;
+    cov:clauseNumber "5-11-2-canonical-combining-class-property" ;
+    cov:clauseTitle "5.11.2 Canonical_Combining_Class Property" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-11-3-unihan-properties a cov:Clause ;
+    cov:clauseNumber "5-11-3-unihan-properties" ;
+    cov:clauseTitle "5.11.3 Unihan Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-11-4-other-properties a cov:Clause ;
+    cov:clauseNumber "5-11-4-other-properties" ;
+    cov:clauseTitle "5.11.4 Other Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-11-5-validation-of-multivalued-properties a cov:Clause ;
+    cov:clauseNumber "5-11-5-validation-of-multivalued-properties" ;
+    cov:clauseTitle "5.11.5 Validation of Multivalued Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-12-deprecation a cov:Clause ;
+    cov:clauseNumber "5-12-deprecation" ;
+    cov:clauseTitle "5.12 Deprecation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-13-property-apis a cov:Clause ;
+    cov:clauseNumber "5-13-property-apis" ;
+    cov:clauseTitle "5.13 Property APIs" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-5-14-character-age a cov:Clause ;
+    cov:clauseNumber "5-14-character-age" ;
+    cov:clauseTitle "5.14 Character Age" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-6-test-files a cov:Clause ;
+    cov:clauseNumber "6-test-files" ;
+    cov:clauseTitle "6 Test Files" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-6-1-normalizationtest-txt a cov:Clause ;
+    cov:clauseNumber "6-1-normalizationtest-txt" ;
+    cov:clauseTitle "6.1 NormalizationTest.txt" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-6-2-segmentation-test-files-and-documentation a cov:Clause ;
+    cov:clauseNumber "6-2-segmentation-test-files-and-documentation" ;
+    cov:clauseTitle "6.2 Segmentation Test Files and Documentation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-6-3-bidirectional-test-files a cov:Clause ;
+    cov:clauseNumber "6-3-bidirectional-test-files" ;
+    cov:clauseTitle "6.3 Bidirectional Test Files" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax44:Clause-references a cov:Clause ;
+    cov:clauseNumber "references" ;
+    cov:clauseTitle "References" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+

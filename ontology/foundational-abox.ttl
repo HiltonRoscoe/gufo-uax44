@@ -1,0 +1,99 @@
+@prefix uax44: <https://hiltonroscoe.com/ns/gufo/uax44#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax44#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Unicode Character Database spine examples"@en ;
+    rdfs:comment "The pinned annex, and T4 citations for documents this annex names. T2 records are in ontology/references.ttl. This module declares no domain class."@en .
+
+uax44:annex44 a markup:NormativePublication, markup:HostSpecification ;
+    rdfs:label "UAX #44 revision 38"@en ;
+    rdfs:comment "Unicode Standard Annex #44, Unicode Character Database, revision 38, dated 2026-09-02, the annex of Unicode 18.0.0. This version is https://www.unicode.org/reports/tr44/tr44-38.html. The undated latest URL is not this edition."@en ;
+    markup:defines uax44:propertyModel, uax44:dataFileSyntax .
+
+# T4 citations. No owl:imports of an ontology for these works.
+# Data-file anchors in the bibliography (the test and property files of other
+# annexes) are files of those annexes, not further publications.
+
+uax44:unicodeStandard a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 18.0.0"@en ;
+    rdfs:comment "Cited character standard. Formal property definitions and the repertoire sit there. T4: citation, not an import."@en .
+
+uax44:uax41 a markup:ReferencedPublication ;
+    rdfs:label "UAX #41 revision 38"@en ;
+    rdfs:comment "Unicode Standard Annex #41, Common References for Unicode Standard Annexes, revision 38, dated 2026-10-01. The pinned annex points its bibliography at this revision. The modeled edition is this same revision. Common-reference keys are not character-database constructs. T4: citation, not an import."@en .
+
+uax44:uax11 a markup:ReferencedPublication ;
+    rdfs:label "UAX #11"@en ;
+    rdfs:comment "Cited East Asian Width. T4: citation, not an import. No width class is declared here."@en .
+
+uax44:uax14 a markup:ReferencedPublication ;
+    rdfs:label "UAX #14"@en ;
+    rdfs:comment "Cited line breaking. T4: citation, not an import. The line-break property is a database property. The breaking algorithm is not."@en .
+
+uax44:uax24 a markup:ReferencedPublication ;
+    rdfs:label "UAX #24"@en ;
+    rdfs:comment "Cited script property. T4: citation, not an import. Script values are the data file."@en .
+
+uax44:uax34 a markup:ReferencedPublication ;
+    rdfs:label "UAX #34"@en ;
+    rdfs:comment "Cited named character sequences. T4: citation, not an import. A sequence is not a character property."@en .
+
+uax44:uax38 a markup:ReferencedPublication ;
+    rdfs:label "UAX #38"@en ;
+    rdfs:comment "Cited Han database. T4: citation, not an import. Provisional Han properties are not declared here."@en .
+
+uax44:uax42 a markup:ReferencedPublication ;
+    rdfs:label "UAX #42"@en ;
+    rdfs:comment "Cited XML representation of the character database. T4: citation, not an import. XML elements are not declared here."@en .
+
+uax44:uax45 a markup:ReferencedPublication ;
+    rdfs:label "UAX #45"@en ;
+    rdfs:comment "Cited U-source ideographs. T4: citation, not an import."@en .
+
+uax44:uax50 a markup:ReferencedPublication ;
+    rdfs:label "UAX #50"@en ;
+    rdfs:comment "Cited vertical text layout. T4: citation, not an import. Vertical orientation stays a database property."@en .
+
+uax44:uax57 a markup:ReferencedPublication ;
+    rdfs:label "UAX #57"@en ;
+    rdfs:comment "Cited Egyptian hieroglyph database. T4: citation, not an import. Provisional hieroglyph properties are not declared here."@en .
+
+uax44:uax60 a markup:ReferencedPublication ;
+    rdfs:label "UAX #60"@en ;
+    rdfs:comment "Cited data for East Asian scripts. T4: citation, not an import."@en .
+
+uax44:utr23 a markup:ReferencedPublication ;
+    rdfs:label "UTR #23"@en ;
+    rdfs:comment "Cited character property model report. T4: citation, not an import. The property model of this annex is the formal language encoded here."@en .
+
+uax44:uts37 a markup:ReferencedPublication ;
+    rdfs:label "UTS #37"@en ;
+    rdfs:comment "Cited ideographic variation database. T4: citation, not an import."@en .
+
+uax44:uts39 a markup:ReferencedPublication ;
+    rdfs:label "UTS #39"@en ;
+    rdfs:comment "Cited security mechanisms. T4: citation, not an import."@en .
+
+uax44:uts46 a markup:ReferencedPublication ;
+    rdfs:label "UTS #46"@en ;
+    rdfs:comment "Cited IDNA compatibility processing. T4: citation, not an import."@en .
+
+uax44:uts51 a markup:ReferencedPublication ;
+    rdfs:label "UTS #51"@en ;
+    rdfs:comment "Cited emoji. T4: citation, not an import. Emoji variation sequences are not a property class here."@en .
+
+uax44:uts58 a markup:ReferencedPublication ;
+    rdfs:label "UTS #58"@en ;
+    rdfs:comment "Cited link detection. T4: citation, not an import."@en .
+
+uax44:errata a markup:ReferencedPublication ;
+    rdfs:label "Unicode errata"@en ;
+    rdfs:comment "Cited errata list. T4: citation, not an import. No corrigendum of revision 38 is pinned."@en .
+
+uax44:stabilityPolicy a markup:ReferencedPublication ;
+    rdfs:label "Unicode character encoding stability policy"@en ;
+    rdfs:comment "Cited stability policy. T4: citation, not an import. The published-version rule is a constraint in the properties module."@en .

@@ -1,0 +1,7 @@
+{
+  "title": "Unicode Character Database",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "properties": "properties.ttl"
+  }
+}
