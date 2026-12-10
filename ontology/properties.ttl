@@ -1,0 +1,1475 @@
+@prefix uax44: <https://hiltonroscoe.com/ns/gufo/uax44#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# gUFO and markup are imported through the spine. No other ontology is imported.
+# No owner axiom of markup:FormalLanguage is false of uax44:PropertyModel
+# or of uax44:DataFileSyntax: a formal language is a rule-set, and the annex
+# that states it is a different individual.
+# No owner axiom of markup:Constraint is false of uax44:LooseMatchRule
+# or of uax44:ReleaseStability: each is one rule and does not itself obtain or fail.
+# Enumeration properties are a closed partition. Binary properties are that
+# partition with exactly two values, so binary narrows enumeration.
+# This catalog axiom is false of an enumeration: values are regularly extended
+# in later versions. CatalogProperty is not a subclass of EnumerationProperty.
+# A property of strings has strings as its domain. A character property assigns
+# a value to a code point. PropertyOfStrings is not a subclass of CharacterProperty.
+# UAX #9, UAX #15, UAX #29, UAX #31, UTS #10, UTS #18, and UTS #35 are T2.
+# This module does not import those ontologies and does not subclass their classes.
+# The other named standards are T4. No class of those documents is declared here.
+# XDM, the function library, serialization, and the grove are not named.
+# Particular, then stereotype, is written on each class.
+<https://hiltonroscoe.com/ns/gufo/uax44#properties> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax44#> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dc:title "gUFO-Unicode Character Database properties"@en ;
+    rdfs:comment "Phase 2. Property types, the property table of revision 38, value sets, file syntax, and loose-match rules."@en .
+
+dcterms:license a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+uax44:PropertyType a owl:Class, gufo:Type ;
+    gufo:categorizes uax44:CharacterProperty ;
+    rdfs:label "property type"@en ;
+    skos:definition "A higher-order type whose instances are the six property types in the property-type key."@en ;
+    rdfs:comment "Powertype. Both facets are asserted on each of the six types: the type is an instance of this class, and it is a subclass of uax44:CharacterProperty. HermiT does not infer one facet from the other."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax44:CatalogProperty uax44:EnumerationProperty uax44:BinaryProperty
+            uax44:StringValuedProperty uax44:NumericProperty uax44:MiscellaneousProperty )
+    ] ;
+    cov:clauseNumber "5-2-about-the-property-table" .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax44:CatalogProperty uax44:EnumerationProperty uax44:BinaryProperty
+        uax44:StringValuedProperty uax44:NumericProperty uax44:MiscellaneousProperty ) .
+
+uax44:CharacterProperty a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "character property"@en ;
+    skos:definition "An abstract individual that assigns one value, or a set of values, to a code point in one version of the character database."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The individuals are the properties in the property table of this revision. Code-point membership is the data file and is not restated."@en ;
+    cov:clauseNumber "1-introduction" ;
+    cov:clauseNumber "5-properties" ;
+    cov:clauseNumber "5-3-property-definitions" .
+
+uax44:CatalogProperty a owl:Class, owl:NamedIndividual, gufo:AbstractIndividualType, uax44:PropertyType ;
+    rdfs:subClassOf uax44:CharacterProperty ;
+    rdfs:label "catalog property"@en ;
+    skos:definition "A character property whose enumerated values are expected to grow in a later Unicode version."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. New values are expected. That is false of an enumeration property, so this class is not a subclass of uax44:EnumerationProperty."@en ;
+    cov:clauseNumber "5-2-about-the-property-table" .
+
+uax44:EnumerationProperty a owl:Class, owl:NamedIndividual, gufo:AbstractIndividualType, uax44:PropertyType ;
+    rdfs:subClassOf uax44:CharacterProperty ;
+    rdfs:label "enumeration property"@en ;
+    skos:definition "A character property whose values are a logical partition, and to which a later version generally does not add a value."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of a character property is false of this class."@en ;
+    cov:clauseNumber "5-2-about-the-property-table" .
+
+uax44:BinaryProperty a owl:Class, owl:NamedIndividual, gufo:AbstractIndividualType, uax44:PropertyType ;
+    rdfs:subClassOf uax44:CharacterProperty, uax44:EnumerationProperty ;
+    rdfs:label "binary property"@en ;
+    skos:definition "An enumeration property with exactly two values, yes and no."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of enumeration is false of this class: the two values are the partition. The default value is no. A data file lists only the yes ranges."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax44:hasDefaultValue ;
+        owl:hasValue uax44:binaryNo
+    ] ;
+    cov:clauseNumber "2-2-use-of-default-values" ;
+    cov:clauseNumber "4-2-7-binary-property-values" ;
+    cov:clauseNumber "4-2-9-default-values" .
+
+uax44:StringValuedProperty a owl:Class, owl:NamedIndividual, gufo:AbstractIndividualType, uax44:PropertyType ;
+    rdfs:subClassOf uax44:CharacterProperty ;
+    rdfs:label "string-valued property"@en ;
+    skos:definition "A character property whose value is a code point or a sequence of code points."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Case mappings and decomposition mappings are this type. The mapping rows are the data file."@en ;
+    cov:clauseNumber "5-2-about-the-property-table" .
+
+uax44:NumericProperty a owl:Class, owl:NamedIndividual, gufo:AbstractIndividualType, uax44:PropertyType ;
+    rdfs:subClassOf uax44:CharacterProperty ;
+    rdfs:label "numeric property"@en ;
+    skos:definition "A character property whose value is a number associated with a character."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "5-2-about-the-property-table" .
+
+uax44:MiscellaneousProperty a owl:Class, owl:NamedIndividual, gufo:AbstractIndividualType, uax44:PropertyType ;
+    rdfs:subClassOf uax44:CharacterProperty ;
+    rdfs:label "miscellaneous property"@en ;
+    skos:definition "A character property that is not a catalog, an enumeration, a string mapping, or a numeric value."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Character names are this type. The name of each character is the data file."@en ;
+    cov:clauseNumber "5-2-about-the-property-table" .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( uax44:CatalogProperty uax44:EnumerationProperty
+        uax44:StringValuedProperty uax44:NumericProperty uax44:MiscellaneousProperty ) .
+
+uax44:SimpleProperty a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax44:CharacterProperty ;
+    owl:disjointWith uax44:DerivedProperty ;
+    rdfs:label "simple property"@en ;
+    skos:definition "A character property whose values are not computed from other properties."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Simple says nothing about normative status."@en ;
+    cov:clauseNumber "2-1-1-simple-properties" ;
+    cov:clauseNumber "2-1-simple-and-derived-properties" .
+
+uax44:DerivedProperty a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax44:CharacterProperty ;
+    rdfs:label "derived property"@en ;
+    skos:definition "A character property whose values are computed by a rule from other properties."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The data-file listing is the normative value set when it disagrees with a set-formula comment. The six properties named in the simple-and-derived section are marked derived. The formula itself is not restated."@en ;
+    cov:clauseNumber "2-1-2-derived-properties" .
+
+uax44:PropertyOfStrings a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith uax44:CharacterProperty ;
+    rdfs:label "property of strings"@en ;
+    skos:definition "An abstract individual that assigns a value to a string, rather than to one code point."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The property-type key gives this no symbol, and the property table does not list one. Named character sequences are the example. A character-property axiom, assignment to a code point, is false of this class."@en ;
+    cov:clauseNumber "5-2-about-the-property-table" .
+
+uax44:namedSequences a uax44:PropertyOfStrings, gufo:AbstractIndividual ;
+    rdfs:label "NamedSequences"@en ;
+    rdfs:comment "Names for specified sequences of characters. The domain is those sequences, not single code points."@en .
+
+uax44:ObsoleteProperty a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax44:CharacterProperty ;
+    rdfs:label "obsolete property"@en ;
+    skos:definition "A character property whose original use no longer exists, and which a later version still does not delete."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A deprecated property is obsolete. The property stays in the database."@en ;
+    cov:clauseNumber "2-3-2-obsolete-properties" .
+
+uax44:DeprecatedProperty a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax44:ObsoleteProperty ;
+    rdfs:label "deprecated property"@en ;
+    skos:definition "A character property that this version no longer recommends, and that a later version still does not delete."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of obsolete is false of this class. The eight properties in the deprecated-property table are the closed set for this revision."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax44:Grapheme_Link uax44:Hyphen uax44:ISO_Comment uax44:Expands_On_NFC uax44:Expands_On_NFD uax44:Expands_On_NFKC uax44:Expands_On_NFKD uax44:FC_NFKC_Closure )
+    ] ;
+    cov:clauseNumber "2-3-3-deprecated-properties" ;
+    cov:clauseNumber "5-12-deprecation" .
+
+uax44:StabilizedProperty a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax44:CharacterProperty ;
+    rdfs:label "stabilized property"@en ;
+    skos:definition "A character property whose values are frozen and which the committee will not extend for newly encoded characters."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Stabilized does not mean deprecated. Hyphen and ISO_Comment are both. The property stays in the database."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax44:Hyphen uax44:ISO_Comment )
+    ] ;
+    cov:clauseNumber "2-3-4-stabilized-properties" .
+
+uax44:PropertyStatus a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "property status"@en ;
+    skos:definition "An abstract individual that names whether a property is normative, informative, contributory, or provisional."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The four statuses are closed. The property table of this revision lists no provisional property. Provisional properties of Han, other ideographs, and Egyptian hieroglyphs are cited with their annexes and are not declared here."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax44:normative uax44:informative uax44:contributory uax44:provisional )
+    ] ;
+    cov:clauseNumber "2-conformance" ;
+    cov:clauseNumber "2-3-5-provisional-properties" ;
+    cov:clauseNumber "5-2-about-the-property-table" ;
+    cov:clauseNumber "5-5-contributory-properties" .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax44:normative uax44:informative uax44:contributory uax44:provisional ) .
+
+uax44:normative a uax44:PropertyStatus, gufo:AbstractIndividual ;
+    rdfs:label "normative"@en ;
+    rdfs:comment "Implementations that claim conformance to an algorithm use the normative properties that algorithm names."@en .
+
+uax44:informative a uax44:PropertyStatus, gufo:AbstractIndividual ;
+    rdfs:label "informative"@en ;
+    rdfs:comment "An informative property is published for interchange and is not required by a conformance claim."@en .
+
+uax44:contributory a uax44:PropertyStatus, gufo:AbstractIndividual ;
+    rdfs:label "contributory"@en ;
+    rdfs:comment "A contributory property exists so that a derived property can be stated. It is not a second-class derived property."@en .
+
+uax44:provisional a uax44:PropertyStatus, gufo:AbstractIndividual ;
+    rdfs:label "provisional"@en ;
+    rdfs:comment "A provisional property has no stability guarantee and a later version may remove it."@en .
+
+uax44:hasPropertyStatus a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has property status"@en ;
+    skos:definition "Relates a character property to its one status in this revision."@en ;
+    rdfs:domain uax44:CharacterProperty ;
+    rdfs:range uax44:PropertyStatus .
+
+uax44:hasDefaultValue a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has default value"@en ;
+    skos:definition "Relates a character property to the value it takes for a code point the data file omits."@en ;
+    rdfs:domain uax44:CharacterProperty ;
+    rdfs:range uax44:PropertyValue ;
+    cov:clauseNumber "2-2-use-of-default-values" ;
+    cov:clauseNumber "4-2-9-default-values" .
+
+uax44:specifiedIn a owl:ObjectProperty ;
+    rdfs:label "specified in"@en ;
+    skos:definition "Relates a character property to a data file that states its values."@en ;
+    rdfs:domain uax44:CharacterProperty ;
+    rdfs:range uax44:DataFile ;
+    cov:clauseNumber "4-2-6-multiple-properties-in-one-data-file" ;
+    cov:clauseNumber "5-3-property-definitions" .
+
+uax44:PropertyModel a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "character property model"@en ;
+    skos:definition "A rule-set that assigns each encoded character a value for each character property."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of markup:FormalLanguage is false of this class. The annex states the model. The Unicode Standard is cited for the conformance chapter and is not imported."@en ;
+    cov:clauseNumber "3-2-the-character-property-model" .
+
+uax44:propertyModel a uax44:PropertyModel, gufo:AbstractIndividual ;
+    rdfs:label "UCD property model"@en ;
+    rdfs:comment "The property model of Unicode 18.0.0 as this annex documents it."@en .
+
+uax44:DataFileSyntax a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "data file syntax"@en ;
+    skos:definition "A rule-set for the semicolon-separated data files of one character-database release."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of markup:FormalLanguage is false of this class. Field order inside a line is recorded. The syntax is not the property model."@en ;
+    cov:clauseNumber "4-2-file-format-conventions" .
+
+uax44:dataFileSyntax a uax44:DataFileSyntax, gufo:AbstractIndividual ;
+    rdfs:label "UCD data file syntax"@en ;
+    rdfs:comment "The semicolon field syntax used by the property data files of this revision."@en .
+
+uax44:DataFile a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "data file"@en ;
+    skos:definition "An abstract individual that names one file in the character database of this revision."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The individuals are the files named as headings of the property table. A file may state more than one property. The byte layout of the versioned directory is recorded."@en ;
+    cov:clauseNumber "4-data-files" .
+
+uax44:DataField a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "data field"@en ;
+    skos:definition "An abstract individual that names one semicolon-separated field of a data-file line."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The order of fields on a line is not stated here."@en ;
+    cov:clauseNumber "4-2-1-data-fields" .
+
+uax44:CodePoint a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "code point"@en ;
+    skos:definition "An abstract individual that names one Unicode scalar value or surrogate code point as a data-file key."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The assigned repertoire is the Unicode Standard, which is cited and not imported. This class does not list code points."@en ;
+    cov:clauseNumber "4-2-2-code-points-and-sequences" .
+
+uax44:CodePointRange a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "code point range"@en ;
+    skos:definition "An abstract individual that names a contiguous span of code points sharing one property value in a data file."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The span is written with two hex endpoints. The endpoints of each span are the data file."@en ;
+    cov:clauseNumber "4-2-3-code-point-ranges" .
+
+uax44:FieldComment a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "field comment"@en ;
+    skos:definition "An abstract individual that names the non-normative note after a data-file field."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A hash comment does not change the property value."@en ;
+    cov:clauseNumber "3-9-data-file-comments" ;
+    cov:clauseNumber "4-2-4-comments" .
+
+uax44:CodePointLabelTag a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "code point label tag"@en ;
+    skos:definition "An abstract individual that names the tag of a code point which has no character name."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The five tags are closed. A label is not a value of the Name property. The tag shares the name namespace, so a loose name match treats it like a character name."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax44:labelReserved uax44:labelNoncharacter uax44:labelControl
+            uax44:labelPrivateUse uax44:labelSurrogate )
+    ] ;
+    cov:clauseNumber "4-2-5-code-point-labels" .
+
+uax44:labelForCategory a owl:ObjectProperty ;
+    rdfs:label "label for category"@en ;
+    skos:definition "Relates a code-point label tag to the general category of the code points that use it."@en ;
+    rdfs:domain uax44:CodePointLabelTag ;
+    rdfs:range uax44:GeneralCategoryValue .
+
+uax44:labelReserved a uax44:CodePointLabelTag, gufo:AbstractIndividual ;
+    rdfs:label "reserved"@en ;
+    uax44:labelForCategory uax44:gcCn .
+
+uax44:labelNoncharacter a uax44:CodePointLabelTag, gufo:AbstractIndividual ;
+    rdfs:label "noncharacter"@en ;
+    uax44:labelForCategory uax44:gcCn .
+
+uax44:labelControl a uax44:CodePointLabelTag, gufo:AbstractIndividual ;
+    rdfs:label "control"@en ;
+    uax44:labelForCategory uax44:gcCc .
+
+uax44:labelPrivateUse a uax44:CodePointLabelTag, gufo:AbstractIndividual ;
+    rdfs:label "private-use"@en ;
+    uax44:labelForCategory uax44:gcCo .
+
+uax44:labelSurrogate a uax44:CodePointLabelTag, gufo:AbstractIndividual ;
+    rdfs:label "surrogate"@en ;
+    uax44:labelForCategory uax44:gcCs .
+
+uax44:PropertyValue a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "property value"@en ;
+    skos:definition "An abstract individual that names one value a character property may take."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. General category values, bidirectional class values, and the two binary values are this class. Other value tables are the data files."@en ;
+    cov:clauseNumber "5-7-property-value-lists" .
+
+uax44:valueOf a owl:ObjectProperty ;
+    rdfs:label "value of"@en ;
+    skos:definition "Relates a property value to the character property that takes it."@en ;
+    rdfs:domain uax44:PropertyValue ;
+    rdfs:range uax44:CharacterProperty .
+
+uax44:BinaryValue a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax44:PropertyValue ;
+    rdfs:label "binary value"@en ;
+    skos:definition "One of the two values of every binary property."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Yes is the value a data file lists. No is the default."@en ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax44:binaryYes uax44:binaryNo ) ] ;
+    cov:clauseNumber "4-2-7-binary-property-values" .
+
+uax44:binaryYes a uax44:BinaryValue, gufo:AbstractIndividual ;
+    rdfs:label "Y"@en ;
+    rdfs:comment "The binary value a data file lists. The short token is Y."@en .
+uax44:binaryNo a uax44:BinaryValue, gufo:AbstractIndividual ;
+    rdfs:label "N"@en ;
+    rdfs:comment "The binary value a data file omits, and the default of every binary property. The short token is N."@en .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax44:binaryYes uax44:binaryNo ) .
+
+uax44:GeneralCategoryValue a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax44:PropertyValue ;
+    rdfs:label "general category value"@en ;
+    skos:definition "One value of the General_Category partition of code points."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The thirty values are closed for this revision. A value does not record every use of a character."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax44:gcLu uax44:gcLl uax44:gcLt uax44:gcLm uax44:gcLo uax44:gcMn uax44:gcMc uax44:gcMe uax44:gcNd uax44:gcNl uax44:gcNo uax44:gcPc uax44:gcPd uax44:gcPs uax44:gcPe uax44:gcPi uax44:gcPf uax44:gcPo uax44:gcSm uax44:gcSc uax44:gcSk uax44:gcSo uax44:gcZs uax44:gcZl uax44:gcZp uax44:gcCc uax44:gcCf uax44:gcCs uax44:gcCo uax44:gcCn )
+    ] ;
+    cov:clauseNumber "5-7-1-general-category-values" .
+
+uax44:gcLu a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Uppercase_Letter"@en ;
+    rdfs:comment "Short value alias Lu."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcLl a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Lowercase_Letter"@en ;
+    rdfs:comment "Short value alias Ll."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcLt a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Titlecase_Letter"@en ;
+    rdfs:comment "Short value alias Lt."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcLm a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Modifier_Letter"@en ;
+    rdfs:comment "Short value alias Lm."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcLo a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Other_Letter"@en ;
+    rdfs:comment "Short value alias Lo."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcMn a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Nonspacing_Mark"@en ;
+    rdfs:comment "Short value alias Mn."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcMc a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Spacing_Mark"@en ;
+    rdfs:comment "Short value alias Mc."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcMe a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Enclosing_Mark"@en ;
+    rdfs:comment "Short value alias Me."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcNd a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Decimal_Number"@en ;
+    rdfs:comment "Short value alias Nd."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcNl a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Letter_Number"@en ;
+    rdfs:comment "Short value alias Nl."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcNo a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Other_Number"@en ;
+    rdfs:comment "Short value alias No."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcPc a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Connector_Punctuation"@en ;
+    rdfs:comment "Short value alias Pc."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcPd a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Dash_Punctuation"@en ;
+    rdfs:comment "Short value alias Pd."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcPs a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Open_Punctuation"@en ;
+    rdfs:comment "Short value alias Ps."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcPe a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Close_Punctuation"@en ;
+    rdfs:comment "Short value alias Pe."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcPi a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Initial_Punctuation"@en ;
+    rdfs:comment "Short value alias Pi."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcPf a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Final_Punctuation"@en ;
+    rdfs:comment "Short value alias Pf."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcPo a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Other_Punctuation"@en ;
+    rdfs:comment "Short value alias Po."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcSm a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Math_Symbol"@en ;
+    rdfs:comment "Short value alias Sm."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcSc a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Currency_Symbol"@en ;
+    rdfs:comment "Short value alias Sc."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcSk a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Modifier_Symbol"@en ;
+    rdfs:comment "Short value alias Sk."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcSo a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Other_Symbol"@en ;
+    rdfs:comment "Short value alias So."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcZs a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Space_Separator"@en ;
+    rdfs:comment "Short value alias Zs."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcZl a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Line_Separator"@en ;
+    rdfs:comment "Short value alias Zl."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcZp a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Paragraph_Separator"@en ;
+    rdfs:comment "Short value alias Zp."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcCc a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Control"@en ;
+    rdfs:comment "Short value alias Cc."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcCf a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Format"@en ;
+    rdfs:comment "Short value alias Cf."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcCs a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Surrogate"@en ;
+    rdfs:comment "Short value alias Cs."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcCo a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Private_Use"@en ;
+    rdfs:comment "Short value alias Co."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:gcCn a uax44:GeneralCategoryValue, gufo:AbstractIndividual ;
+    rdfs:label "Unassigned"@en ;
+    rdfs:comment "Short value alias Cn."@en ;
+    uax44:valueOf uax44:General_Category .
+
+uax44:BidiClassValue a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax44:PropertyValue ;
+    rdfs:label "bidirectional class value"@en ;
+    skos:definition "One value of the Bidi_Class partition stored in the character database."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The twenty-three values are closed for this revision. The bidirectional algorithm is UAX #9, which is cited and not imported. No class of that ontology is subclassed."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax44:bcL uax44:bcR uax44:bcAL uax44:bcEN uax44:bcES uax44:bcET uax44:bcAN uax44:bcCS uax44:bcNSM uax44:bcBN uax44:bcB uax44:bcS uax44:bcWS uax44:bcON uax44:bcLRE uax44:bcLRO uax44:bcRLE uax44:bcRLO uax44:bcPDF uax44:bcLRI uax44:bcRLI uax44:bcFSI uax44:bcPDI )
+    ] ;
+    cov:clauseNumber "5-7-2-bidirectional-class-values" .
+
+uax44:bcL a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Left_To_Right"@en ;
+    rdfs:comment "Short value alias L."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcR a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Right_To_Left"@en ;
+    rdfs:comment "Short value alias R."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcAL a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Arabic_Letter"@en ;
+    rdfs:comment "Short value alias AL."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcEN a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "European_Number"@en ;
+    rdfs:comment "Short value alias EN."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcES a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "European_Separator"@en ;
+    rdfs:comment "Short value alias ES."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcET a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "European_Terminator"@en ;
+    rdfs:comment "Short value alias ET."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcAN a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Arabic_Number"@en ;
+    rdfs:comment "Short value alias AN."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcCS a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Common_Separator"@en ;
+    rdfs:comment "Short value alias CS."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcNSM a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Nonspacing_Mark"@en ;
+    rdfs:comment "Short value alias NSM."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcBN a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Boundary_Neutral"@en ;
+    rdfs:comment "Short value alias BN."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcB a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Paragraph_Separator"@en ;
+    rdfs:comment "Short value alias B."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcS a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Segment_Separator"@en ;
+    rdfs:comment "Short value alias S."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcWS a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "White_Space"@en ;
+    rdfs:comment "Short value alias WS."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcON a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Other_Neutral"@en ;
+    rdfs:comment "Short value alias ON."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcLRE a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Left_To_Right_Embedding"@en ;
+    rdfs:comment "Short value alias LRE."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcLRO a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Left_To_Right_Override"@en ;
+    rdfs:comment "Short value alias LRO."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcRLE a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Right_To_Left_Embedding"@en ;
+    rdfs:comment "Short value alias RLE."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcRLO a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Right_To_Left_Override"@en ;
+    rdfs:comment "Short value alias RLO."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcPDF a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Pop_Directional_Format"@en ;
+    rdfs:comment "Short value alias PDF."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcLRI a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Left_To_Right_Isolate"@en ;
+    rdfs:comment "Short value alias LRI."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcRLI a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Right_To_Left_Isolate"@en ;
+    rdfs:comment "Short value alias RLI."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcFSI a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "First_Strong_Isolate"@en ;
+    rdfs:comment "Short value alias FSI."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:bcPDI a uax44:BidiClassValue, gufo:AbstractIndividual ;
+    rdfs:label "Pop_Directional_Isolate"@en ;
+    rdfs:comment "Short value alias PDI."@en ;
+    uax44:valueOf uax44:Bidi_Class .
+
+uax44:MultivaluedProperty a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax44:CharacterProperty ;
+    rdfs:label "multivalued property"@en ;
+    skos:definition "A character property that may assign more than one value to one code point."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of character property is false of this class: the value may be a set. The order of values, when it matters, is recorded with the property and is not a second class."@en ;
+    cov:clauseNumber "4-2-8-multiple-values-for-properties" ;
+    cov:clauseNumber "5-7-6-properties-whose-values-are-sets-of-values" .
+
+uax44:Script_Extensions a uax44:MultivaluedProperty .
+
+uax44:PropertyAlias a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "property alias"@en ;
+    skos:definition "An abstract individual that names another token for a property or for a property value."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Loose matching of symbolic values recognizes aliases. The alias rows are the data file and are not restated one by one."@en ;
+    cov:clauseNumber "5-8-property-and-property-value-aliases" .
+
+uax44:LooseMatchRule a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "loose match rule"@en ;
+    skos:definition "A rule that treats two tokens as the same property name or value when they differ only by a stated spelling."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of markup:Constraint is false of this class. The three rules are closed. The ordered character walk that implements a rule is not a class."@en ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax44:lm1 uax44:lm2 uax44:lm3 ) ] ;
+    cov:clauseNumber "5-9-matching-rules" .
+
+uax44:lm1 a uax44:LooseMatchRule, gufo:AbstractIndividual ;
+    rdfs:label "UAX44-LM1"@en ;
+    rdfs:comment "Numeric equivalences. The same number spelled with different digits or a fraction is the same numeric value. Used for numeric properties."@en ;
+    cov:clauseNumber "5-9-1-matching-numeric-property-values" .
+uax44:lm2 a uax44:LooseMatchRule, gufo:AbstractIndividual ;
+    rdfs:label "UAX44-LM2"@en ;
+    rdfs:comment "Character-name match. Case, whitespace, underscore, and medial hyphens are ignored, except the medial hyphen in the name of U+1180. The three-step walk is an order and is recorded."@en ;
+    cov:clauseNumber "5-9-2-matching-character-names" .
+uax44:lm3 a uax44:LooseMatchRule, gufo:AbstractIndividual ;
+    rdfs:label "UAX44-LM3"@en ;
+    rdfs:comment "Symbolic-value match for property and value aliases. Case, whitespace, underscore, hyphens, and an initial is prefix are ignored."@en ;
+    cov:clauseNumber "5-9-3-matching-symbolic-values" .
+
+uax44:ReleaseStability a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "release stability"@en ;
+    skos:definition "A rule that a published version of the character database does not change after publication."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of markup:Constraint is false of this class. A correction is a later version. The assignment changes a later version may make are recorded."@en ;
+    cov:clauseNumber "2-3-stability-of-releases" .
+
+uax44:publishedVersionStable a uax44:ReleaseStability, gufo:AbstractIndividual ;
+    rdfs:label "published version is stable"@en ;
+    rdfs:comment "Unicode 18.0.0 of this database, once published, is not edited in place."@en .
+
+uax44:MissingConvention a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "missing convention"@en ;
+    skos:definition "An abstract individual that names the @missing line by which a data file states a default."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The line is a default for code points the file does not list. It is not a second property."@en ;
+    cov:clauseNumber "4-2-10-missing-conventions" .
+
+uax44:EmptyField a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "empty field"@en ;
+    skos:definition "An abstract individual that names a data-file field which this revision leaves blank."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A blank field is not the missing-line default."@en ;
+    cov:clauseNumber "4-2-11-empty-fields" .
+
+uax44:TextEncoding a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "text encoding"@en ;
+    skos:definition "An abstract individual that names the character encoding of a UCD data file."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This revision uses UTF-8."@en ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax44:utf8 ) ] ;
+    cov:clauseNumber "4-2-12-text-encoding" .
+
+uax44:utf8 a uax44:TextEncoding, gufo:AbstractIndividual ;
+    rdfs:label "UTF-8"@en ;
+    rdfs:comment "The encoding of the data files of this revision."@en .
+
+uax44:LineEnding a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "line ending"@en ;
+    skos:definition "An abstract individual that names a line ending a data file may use."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The two endings are closed."@en ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax44:lineFeed uax44:carriageReturnLineFeed ) ] ;
+    cov:clauseNumber "4-2-13-line-termination" .
+
+uax44:lineFeed a uax44:LineEnding, gufo:AbstractIndividual ;
+    rdfs:label "line feed"@en .
+uax44:carriageReturnLineFeed a uax44:LineEnding, gufo:AbstractIndividual ;
+    rdfs:label "carriage return and line feed"@en .
+
+# Property table of revision 38. Tokens are the property names. Descriptions are not copied.
+
+uax44:Joining_Type a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "Joining_Type"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:ArabicShaping_txt .
+
+uax44:Joining_Group a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "Joining_Group"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:ArabicShaping_txt .
+
+uax44:Bidi_Paired_Bracket_Type a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "Bidi_Paired_Bracket_Type"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:BidiBrackets_txt .
+
+uax44:Bidi_Paired_Bracket a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "Bidi_Paired_Bracket"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:BidiBrackets_txt .
+
+uax44:Bidi_Mirroring_Glyph a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "Bidi_Mirroring_Glyph"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:BidiMirroring_txt .
+
+uax44:Block a uax44:CatalogProperty, gufo:AbstractIndividual ;
+    rdfs:label "Block"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:Blocks_txt .
+
+uax44:Composition_Exclusion a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Composition_Exclusion"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:CompositionExclusions_txt .
+
+uax44:Simple_Case_Folding a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "Simple_Case_Folding"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:CaseFolding_txt .
+
+uax44:Case_Folding a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "Case_Folding"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:CaseFolding_txt .
+
+uax44:Age a uax44:CatalogProperty, gufo:AbstractIndividual ;
+    rdfs:label "Age"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:DerivedAge_txt .
+
+uax44:East_Asian_Width a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "East_Asian_Width"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:EastAsianWidth_txt .
+
+uax44:Equivalent_Unified_Ideograph a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "Equivalent_Unified_Ideograph"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:EquivalentUnifiedIdeograph_txt .
+
+uax44:Hangul_Syllable_Type a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "Hangul_Syllable_Type"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:HangulSyllableType_txt .
+
+uax44:Indic_Positional_Category a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "Indic_Positional_Category"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:IndicPositionalCategory_txt .
+
+uax44:Indic_Syllabic_Category a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "Indic_Syllabic_Category"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:IndicSyllabicCategory_txt .
+
+uax44:Jamo_Short_Name a uax44:MiscellaneousProperty, gufo:AbstractIndividual ;
+    rdfs:label "Jamo_Short_Name"@en ;
+    uax44:hasPropertyStatus uax44:contributory ;
+    uax44:specifiedIn uax44:Jamo_txt .
+
+uax44:Line_Break a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "Line_Break"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:LineBreak_txt .
+
+uax44:Grapheme_Cluster_Break a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "Grapheme_Cluster_Break"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:GraphemeBreakProperty_txt .
+
+uax44:Sentence_Break a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "Sentence_Break"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:SentenceBreakProperty_txt .
+
+uax44:Word_Break a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "Word_Break"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:WordBreakProperty_txt .
+
+uax44:Name_Alias a uax44:MiscellaneousProperty, gufo:AbstractIndividual ;
+    rdfs:label "Name_Alias"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:NameAliases_txt .
+
+uax44:Script a uax44:CatalogProperty, gufo:AbstractIndividual ;
+    rdfs:label "Script"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:Scripts_txt .
+
+uax44:Script_Extensions a uax44:MiscellaneousProperty, gufo:AbstractIndividual ;
+    rdfs:label "Script_Extensions"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:ScriptExtensions_txt .
+
+uax44:Uppercase_Mapping a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "Uppercase_Mapping"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:SpecialCasing_txt .
+
+uax44:Lowercase_Mapping a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "Lowercase_Mapping"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:SpecialCasing_txt .
+
+uax44:Titlecase_Mapping a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "Titlecase_Mapping"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:SpecialCasing_txt .
+
+uax44:Numeric_Type_Han a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "Numeric_Type"@en ;
+    rdfs:comment "Property-table anchor Numeric_Type_Han. The property name is Numeric_Type."@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:Unihan .
+
+uax44:Numeric_Value_Han a uax44:NumericProperty, gufo:AbstractIndividual ;
+    rdfs:label "Numeric_Value"@en ;
+    rdfs:comment "Property-table anchor Numeric_Value_Han. The property name is Numeric_Value."@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:Unihan .
+
+uax44:Unicode_Radical_Stroke a uax44:MiscellaneousProperty, gufo:AbstractIndividual ;
+    rdfs:label "Unicode_Radical_Stroke"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:Unihan .
+
+uax44:Vertical_Orientation a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "Vertical_Orientation"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:VerticalOrientation_txt .
+
+uax44:Lowercase a uax44:BinaryProperty, gufo:AbstractIndividual, uax44:DerivedProperty ;
+    rdfs:label "Lowercase"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:Uppercase a uax44:BinaryProperty, gufo:AbstractIndividual, uax44:DerivedProperty ;
+    rdfs:label "Uppercase"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:Cased a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Cased"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:Case_Ignorable a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Case_Ignorable"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:CWL a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Changes_When_Lowercased"@en ;
+    rdfs:comment "Property-table anchor CWL. The property name is Changes_When_Lowercased."@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:CWU a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Changes_When_Uppercased"@en ;
+    rdfs:comment "Property-table anchor CWU. The property name is Changes_When_Uppercased."@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:CWT a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Changes_When_Titlecased"@en ;
+    rdfs:comment "Property-table anchor CWT. The property name is Changes_When_Titlecased."@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:CWCF a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Changes_When_Casefolded"@en ;
+    rdfs:comment "Property-table anchor CWCF. The property name is Changes_When_Casefolded."@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:CWCM a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Changes_When_Casemapped"@en ;
+    rdfs:comment "Property-table anchor CWCM. The property name is Changes_When_Casemapped."@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:Alphabetic a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Alphabetic"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:Default_Ignorable_Code_Point a uax44:BinaryProperty, gufo:AbstractIndividual, uax44:DerivedProperty ;
+    rdfs:label "Default_Ignorable_Code_Point"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:Grapheme_Base a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Grapheme_Base"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:Grapheme_Extend a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Grapheme_Extend"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:Grapheme_Link a uax44:BinaryProperty, gufo:AbstractIndividual, uax44:DeprecatedProperty ;
+    rdfs:label "Grapheme_Link"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:Indic_Conjunct_Break a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "Indic_Conjunct_Break"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:Math a uax44:BinaryProperty, gufo:AbstractIndividual, uax44:DerivedProperty ;
+    rdfs:label "Math"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:ID_Start a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "ID_Start"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:ID_Continue a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "ID_Continue"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:XID_Start a uax44:BinaryProperty, gufo:AbstractIndividual, uax44:DerivedProperty ;
+    rdfs:label "XID_Start"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:XID_Continue a uax44:BinaryProperty, gufo:AbstractIndividual, uax44:DerivedProperty ;
+    rdfs:label "XID_Continue"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedCoreProperties_txt .
+
+uax44:Full_Composition_Exclusion a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Full_Composition_Exclusion"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:DerivedNormalizationProps_txt .
+
+uax44:Expands_On_NFC a uax44:BinaryProperty, gufo:AbstractIndividual, uax44:DeprecatedProperty ;
+    rdfs:label "Expands_On_NFC"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:DerivedNormalizationProps_txt .
+
+uax44:Expands_On_NFD a uax44:BinaryProperty, gufo:AbstractIndividual, uax44:DeprecatedProperty ;
+    rdfs:label "Expands_On_NFD"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:DerivedNormalizationProps_txt .
+
+uax44:Expands_On_NFKC a uax44:BinaryProperty, gufo:AbstractIndividual, uax44:DeprecatedProperty ;
+    rdfs:label "Expands_On_NFKC"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:DerivedNormalizationProps_txt .
+
+uax44:Expands_On_NFKD a uax44:BinaryProperty, gufo:AbstractIndividual, uax44:DeprecatedProperty ;
+    rdfs:label "Expands_On_NFKD"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:DerivedNormalizationProps_txt .
+
+uax44:FC_NFKC_Closure a uax44:StringValuedProperty, gufo:AbstractIndividual, uax44:DeprecatedProperty ;
+    rdfs:label "FC_NFKC_Closure"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:DerivedNormalizationProps_txt .
+
+uax44:NFD_Quick_Check a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "NFD_Quick_Check"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:DerivedNormalizationProps_txt .
+
+uax44:NFKD_Quick_Check a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "NFKD_Quick_Check"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:DerivedNormalizationProps_txt .
+
+uax44:NFC_Quick_Check a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "NFC_Quick_Check"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:DerivedNormalizationProps_txt .
+
+uax44:NFKC_Quick_Check a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "NFKC_Quick_Check"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:DerivedNormalizationProps_txt .
+
+uax44:NFKC_Casefold a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "NFKC_Casefold"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedNormalizationProps_txt .
+
+uax44:CWKCF a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Changes_When_NFKC_Casefolded"@en ;
+    rdfs:comment "Property-table anchor CWKCF. The property name is Changes_When_NFKC_Casefolded."@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedNormalizationProps_txt .
+
+uax44:NFKC_Simple_Casefold a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "NFKC_Simple_Casefold"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:DerivedNormalizationProps_txt .
+
+uax44:ASCII_Hex_Digit a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "ASCII_Hex_Digit"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Bidi_Control a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Bidi_Control"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Dash a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Dash"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Deprecated a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Deprecated"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Diacritic a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Diacritic"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Extender a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Extender"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Hex_Digit a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Hex_Digit"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Hyphen a uax44:BinaryProperty, gufo:AbstractIndividual, uax44:DeprecatedProperty, uax44:StabilizedProperty ;
+    rdfs:label "Hyphen"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Ideographic a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Ideographic"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:ID_Compat_Math_Start a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "ID_Compat_Math_Start"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:ID_Compat_Math_Continue a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "ID_Compat_Math_Continue"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:IDS_Unary_Operator a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "IDS_Unary_Operator"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:IDS_Binary_Operator a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "IDS_Binary_Operator"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:IDS_Trinary_Operator a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "IDS_Trinary_Operator"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Join_Control a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Join_Control"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Logical_Order_Exception a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Logical_Order_Exception"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Modifier_Combining_Mark a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Modifier_Combining_Mark"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Noncharacter_Code_Point a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Noncharacter_Code_Point"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Other_Alphabetic a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Other_Alphabetic"@en ;
+    uax44:hasPropertyStatus uax44:contributory ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Other_Default_Ignorable_Code_Point a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Other_Default_Ignorable_Code_Point"@en ;
+    uax44:hasPropertyStatus uax44:contributory ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Other_Grapheme_Extend a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Other_Grapheme_Extend"@en ;
+    uax44:hasPropertyStatus uax44:contributory ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Other_ID_Continue a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Other_ID_Continue"@en ;
+    uax44:hasPropertyStatus uax44:contributory ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Other_ID_Start a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Other_ID_Start"@en ;
+    uax44:hasPropertyStatus uax44:contributory ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Other_Lowercase a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Other_Lowercase"@en ;
+    uax44:hasPropertyStatus uax44:contributory ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Other_Math a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Other_Math"@en ;
+    uax44:hasPropertyStatus uax44:contributory ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Other_Uppercase a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Other_Uppercase"@en ;
+    uax44:hasPropertyStatus uax44:contributory ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Pattern_Syntax a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Pattern_Syntax"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Pattern_White_Space a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Pattern_White_Space"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Prepended_Concatenation_Mark a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Prepended_Concatenation_Mark"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Quotation_Mark a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Quotation_Mark"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Radical a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Radical"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Regional_Indicator a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Regional_Indicator"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:STerm a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Sentence_Terminal"@en ;
+    rdfs:comment "Property-table anchor STerm. The property name is Sentence_Terminal."@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Soft_Dotted a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Soft_Dotted"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Terminal_Punctuation a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Terminal_Punctuation"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Unified_Ideograph a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Unified_Ideograph"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Variation_Selector a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Variation_Selector"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:White_Space a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "White_Space"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:PropList_txt .
+
+uax44:Name a uax44:MiscellaneousProperty, gufo:AbstractIndividual ;
+    rdfs:label "Name"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:UnicodeData_txt .
+
+uax44:General_Category a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "General_Category"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:UnicodeData_txt .
+
+uax44:Canonical_Combining_Class a uax44:NumericProperty, gufo:AbstractIndividual ;
+    rdfs:label "Canonical_Combining_Class"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:UnicodeData_txt .
+
+uax44:Bidi_Class a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "Bidi_Class"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:UnicodeData_txt .
+
+uax44:Decomposition_Type a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "Decomposition_Type"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:UnicodeData_txt .
+
+uax44:Decomposition_Mapping a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "Decomposition_Mapping"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:UnicodeData_txt .
+
+uax44:Numeric_Type a uax44:EnumerationProperty, gufo:AbstractIndividual ;
+    rdfs:label "Numeric_Type"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:UnicodeData_txt .
+
+uax44:Numeric_Value a uax44:NumericProperty, gufo:AbstractIndividual ;
+    rdfs:label "Numeric_Value"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:UnicodeData_txt .
+
+uax44:Bidi_Mirrored a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Bidi_Mirrored"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:UnicodeData_txt .
+
+uax44:Unicode_1_Name a uax44:MiscellaneousProperty, gufo:AbstractIndividual, uax44:ObsoleteProperty ;
+    rdfs:label "Unicode_1_Name"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:UnicodeData_txt .
+
+uax44:ISO_Comment a uax44:MiscellaneousProperty, gufo:AbstractIndividual, uax44:DeprecatedProperty, uax44:StabilizedProperty ;
+    rdfs:label "ISO_Comment"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:UnicodeData_txt .
+
+uax44:Simple_Uppercase_Mapping a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "Simple_Uppercase_Mapping"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:UnicodeData_txt .
+
+uax44:Simple_Lowercase_Mapping a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "Simple_Lowercase_Mapping"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:UnicodeData_txt .
+
+uax44:Simple_Titlecase_Mapping a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "Simple_Titlecase_Mapping"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:UnicodeData_txt .
+
+uax44:Emoji a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Emoji"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:emoji_data_txt .
+
+uax44:Emoji_Presentation a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Emoji_Presentation"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:emoji_data_txt .
+
+uax44:Emoji_Modifier a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Emoji_Modifier"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:emoji_data_txt .
+
+uax44:Emoji_Modifier_Base a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Emoji_Modifier_Base"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:emoji_data_txt .
+
+uax44:Emoji_Component a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Emoji_Component"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:emoji_data_txt .
+
+uax44:Extended_Pictographic a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "Extended_Pictographic"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:emoji_data_txt .
+
+uax44:kEH_HG a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "kEH_HG"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:Unikemet_txt .
+
+uax44:kEH_IFAO a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "kEH_IFAO"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:Unikemet_txt .
+
+uax44:kEH_JSesh a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "kEH_JSesh"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:Unikemet_txt .
+
+uax44:kEH_Cat a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "kEH_Cat"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:Unikemet_txt .
+
+uax44:kEH_Desc a uax44:StringValuedProperty, gufo:AbstractIndividual ;
+    rdfs:label "kEH_Desc"@en ;
+    uax44:hasPropertyStatus uax44:informative ;
+    uax44:specifiedIn uax44:Unikemet_txt .
+
+uax44:kEH_NoMirror a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "kEH_NoMirror"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:Unikemet_txt .
+
+uax44:kEH_NoRotate a uax44:BinaryProperty, gufo:AbstractIndividual ;
+    rdfs:label "kEH_NoRotate"@en ;
+    uax44:hasPropertyStatus uax44:normative ;
+    uax44:specifiedIn uax44:Unikemet_txt .
+
+# Data files named by the property table.
+
+uax44:ArabicShaping_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "ArabicShaping.txt"@en .
+
+uax44:BidiBrackets_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "BidiBrackets.txt"@en .
+
+uax44:BidiMirroring_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "BidiMirroring.txt"@en .
+
+uax44:Blocks_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "Blocks.txt"@en .
+
+uax44:CompositionExclusions_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "CompositionExclusions.txt"@en .
+
+uax44:CaseFolding_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "CaseFolding.txt"@en .
+
+uax44:DerivedAge_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "DerivedAge.txt"@en .
+
+uax44:EastAsianWidth_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "EastAsianWidth.txt"@en .
+
+uax44:EquivalentUnifiedIdeograph_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "EquivalentUnifiedIdeograph.txt"@en .
+
+uax44:HangulSyllableType_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "HangulSyllableType.txt"@en .
+
+uax44:IndicPositionalCategory_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "IndicPositionalCategory.txt"@en .
+
+uax44:IndicSyllabicCategory_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "IndicSyllabicCategory.txt"@en .
+
+uax44:Jamo_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "Jamo.txt"@en .
+
+uax44:LineBreak_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "LineBreak.txt"@en .
+
+uax44:GraphemeBreakProperty_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "GraphemeBreakProperty.txt"@en .
+
+uax44:SentenceBreakProperty_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "SentenceBreakProperty.txt"@en .
+
+uax44:WordBreakProperty_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "WordBreakProperty.txt"@en .
+
+uax44:NameAliases_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "NameAliases.txt"@en .
+
+uax44:NormalizationCorrections_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "NormalizationCorrections.txt"@en ;
+    rdfs:comment "A data file of code-point differences for normalization corrigenda. The property table names no separate property for this file. Normalization forms are UAX #15, cited in ontology/references.ttl and not imported."@en .
+
+uax44:Scripts_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "Scripts.txt"@en .
+
+uax44:ScriptExtensions_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "ScriptExtensions.txt"@en .
+
+uax44:SpecialCasing_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "SpecialCasing.txt"@en .
+
+uax44:Unihan a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "Unihan"@en .
+
+uax44:VerticalOrientation_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "VerticalOrientation.txt"@en .
+
+uax44:DerivedCoreProperties_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "DerivedCoreProperties.txt"@en .
+
+uax44:DerivedNormalizationProps_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "DerivedNormalizationProps.txt"@en .
+
+uax44:PropList_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "PropList.txt"@en .
+
+uax44:UnicodeData_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "UnicodeData.txt"@en .
+
+uax44:emoji_data_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "emoji-data.txt"@en .
+
+uax44:Unikemet_txt a uax44:DataFile, gufo:AbstractIndividual ;
+    rdfs:label "Unikemet.txt"@en .
+

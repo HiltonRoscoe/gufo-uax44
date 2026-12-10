@@ -1,0 +1,75 @@
+@prefix uax44: <https://hiltonroscoe.com/ns/gufo/uax44#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2 citation records. This module is not loaded by the reasoner.
+# Each cited edition string differs from the edition that ontology models.
+# None of those ontologies is imported. No class of theirs is subclassed.
+# alignsWith is not declared.
+<https://hiltonroscoe.com/ns/gufo/uax44#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax44#> , <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dc:title "gUFO-Unicode Character Database citation records"@en ;
+    rdfs:comment "T2 records for standards this annex names whose ontologies model a different edition statement than the bibliography lists. Not part of the reasoned ontology."@en .
+
+dcterms:license a owl:AnnotationProperty .
+
+uax44:citedUax9 a markup:ReferencedPublication ;
+    rdfs:label "UAX #9"@en ;
+    rdfs:comment "Bidirectional algorithm. The bibliography lists the undated latest URL and the Version 18.0 file. The ontology models the dated revision only."@en ;
+    cit:citedEdition "Latest version https://www.unicode.org/reports/tr9/ and Version 18.0 https://www.unicode.org/reports/tr9/tr9-52.html, as listed by UAX #41 revision 38" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax9#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#> cit:modeledEdition "UAX #9 revision 52, 2026-09-01, Unicode 18.0.0" .
+
+uax44:citedUax15 a markup:ReferencedPublication ;
+    rdfs:label "UAX #15"@en ;
+    rdfs:comment "Normalization forms. The bibliography lists the undated latest URL and the Version 18.0 file. The ontology models the dated revision only. This module declares no normalization form."@en ;
+    cit:citedEdition "Latest version https://www.unicode.org/reports/tr15/ and Version 18.0 https://www.unicode.org/reports/tr15/tr15-58.html, as listed by UAX #41 revision 38" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax15#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax15#> cit:modeledEdition "UAX #15 revision 58, 2026-08-12, Unicode 18.0.0" .
+
+uax44:citedUax29 a markup:ReferencedPublication ;
+    rdfs:label "UAX #29"@en ;
+    rdfs:comment "Text segmentation. The bibliography lists the undated latest URL and the Version 18.0 file. The ontology models the dated revision only."@en ;
+    cit:citedEdition "Latest version https://www.unicode.org/reports/tr29/ and Version 18.0 https://www.unicode.org/reports/tr29/tr29-49.html, as listed by UAX #41 revision 38" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax29#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#> cit:modeledEdition "UAX #29 revision 49, 2026-09-01, Unicode 18.0.0" .
+
+uax44:citedUax31 a markup:ReferencedPublication ;
+    rdfs:label "UAX #31"@en ;
+    rdfs:comment "Identifier syntax. The bibliography lists the undated latest URL and the Version 18.0 file. The ontology models the dated revision only. XID_Start here is a database property, not that annex's identifier class."@en ;
+    cit:citedEdition "Latest version https://www.unicode.org/reports/tr31/ and Version 18.0 https://www.unicode.org/reports/tr31/tr31-45.html, as listed by UAX #41 revision 38" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax31#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#> cit:modeledEdition "UAX #31 revision 45, 2026-09-01, Unicode 18.0.0" .
+
+uax44:citedUts10 a markup:ReferencedPublication ;
+    rdfs:label "UTS #10"@en ;
+    rdfs:comment "Collation algorithm. The bibliography lists the undated latest URL and the Version 18.0 file. The ontology models the dated revision only."@en ;
+    cit:citedEdition "Latest version https://www.unicode.org/reports/tr10/ and Version 18.0 https://www.unicode.org/reports/tr10/tr10-55.html, as listed by UAX #41 revision 38" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax10#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#> cit:modeledEdition "Unicode Technical Standard #10, Version 18.0.0, Revision 55, 2026-08-31" .
+
+uax44:citedUts18 a markup:ReferencedPublication ;
+    rdfs:label "UTS #18"@en ;
+    rdfs:comment "Regular expressions. The bibliography lists only the undated latest URL. The ontology models revision 25."@en ;
+    cit:citedEdition "Latest version https://www.unicode.org/reports/tr18/, as listed by UAX #41 revision 38" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax18#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#> cit:modeledEdition "Unicode Technical Standard #18, revision 25, 2025-01-16" .
+
+uax44:citedCldr a markup:ReferencedPublication ;
+    rdfs:label "CLDR"@en ;
+    rdfs:comment "Common locale data. The bibliography lists the repository URL and no dated edition. The ontology models CLDR version 49."@en ;
+    cit:citedEdition "http://cldr.unicode.org/, as listed by UAX #41 revision 38" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax35#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#> cit:modeledEdition "CLDR version 49, 2026-10-21, directory tr35-79" .

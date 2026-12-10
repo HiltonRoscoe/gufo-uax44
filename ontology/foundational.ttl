@@ -1,0 +1,37 @@
+@prefix uax44: <https://hiltonroscoe.com/ns/gufo/uax44#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# The pinned edition is UAX #44, Unicode Character Database, revision 38,
+# 2026-09-02, Unicode 18.0.0. The pin is references/tr44-38.html.
+# The undated latest URL is not the pin. No corrigendum of revision 38 is pinned.
+# gUFO. Import. http://purl.org/nemo/gufo#
+# markup. Import. https://hiltonroscoe.com/ns/gufo/markup#
+# Publication, formal language, constraint, violation, amends, and alignsWith
+# stay in that namespace. This spine does not redeclare them.
+# XDM, the function library, serialization, and the grove are not named.
+# UAX #9, UAX #15, UAX #29, UAX #31, UTS #10, UTS #18, and CLDR are T2.
+# The citation records are ontology/references.ttl. This spine does not import
+# those ontologies and does not import https://hiltonroscoe.com/ns/gufo/citation#.
+# The Unicode Standard 18.0.0, UAX #41 revision 38, and the other named
+# standards are T4 individuals in the A-box. No class of those documents is
+# declared here. Domain classes are in ontology/properties.ttl.
+<https://hiltonroscoe.com/ns/gufo/uax44#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dc:title "gUFO-Unicode Character Database spine"@en ;
+    rdfs:comment "Phase 1 spine for UAX #44 revision 38. gUFO and markup are imported. No other ontology is imported. No domain class is declared in this module."@en .
+
+dcterms:license a owl:AnnotationProperty .
+
+uax44:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

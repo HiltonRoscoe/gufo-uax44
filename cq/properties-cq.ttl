@@ -1,0 +1,185 @@
+@prefix uax44: <https://hiltonroscoe.com/ns/gufo/uax44#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/uax44#properties-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Character Database property competency questions"@en ;
+    rdfs:comment "Phase 2 questions. Counts are the closed sets of revision 38. A probe is not part of the ontology."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#cq-six-property-types> a cq:Question ;
+    cq:id "six-property-types" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 6 ;
+    cq:sparql """
+        PREFIX uax44: <https://hiltonroscoe.com/ns/gufo/uax44#>
+        SELECT DISTINCT ?type WHERE {
+            VALUES ?type {
+                uax44:CatalogProperty uax44:EnumerationProperty uax44:BinaryProperty
+                uax44:StringValuedProperty uax44:NumericProperty uax44:MiscellaneousProperty
+            }
+            ?type a uax44:PropertyType .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#cq-four-statuses> a cq:Question ;
+    cq:id "four-property-statuses" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 4 ;
+    cq:sparql """
+        PREFIX uax44: <https://hiltonroscoe.com/ns/gufo/uax44#>
+        SELECT DISTINCT ?status WHERE {
+            VALUES ?status { uax44:normative uax44:informative uax44:contributory uax44:provisional }
+            ?status a uax44:PropertyStatus .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#cq-property-count> a cq:Question ;
+    cq:id "one-hundred-twenty-eight-properties" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 128 ;
+    cq:sparql """
+        PREFIX uax44: <https://hiltonroscoe.com/ns/gufo/uax44#>
+        SELECT DISTINCT ?property WHERE { ?property a uax44:CharacterProperty }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#cq-age> a cq:Question ;
+    cq:id "age-is-catalog-and-normative" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax44: <https://hiltonroscoe.com/ns/gufo/uax44#>
+        ASK {
+            uax44:Age a uax44:CatalogProperty .
+            uax44:Age uax44:hasPropertyStatus uax44:normative .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#cq-white-space> a cq:Question ;
+    cq:id "white-space-defaults-to-no" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax44: <https://hiltonroscoe.com/ns/gufo/uax44#>
+        ASK {
+            uax44:White_Space a uax44:BinaryProperty .
+            uax44:White_Space uax44:hasPropertyStatus uax44:normative .
+            uax44:White_Space uax44:hasDefaultValue uax44:binaryNo .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#cq-uppercase> a cq:Question ;
+    cq:id "uppercase-is-derived" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax44: <https://hiltonroscoe.com/ns/gufo/uax44#>
+        ASK { uax44:Uppercase a uax44:DerivedProperty }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#cq-defines> a cq:Question ;
+    cq:id "annex-defines-both-languages" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax44: <https://hiltonroscoe.com/ns/gufo/uax44#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            uax44:annex44 markup:defines uax44:propertyModel .
+            uax44:annex44 markup:defines uax44:dataFileSyntax .
+            uax44:propertyModel a markup:FormalLanguage .
+            uax44:dataFileSyntax a markup:FormalLanguage .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#cq-general-category> a cq:Question ;
+    cq:id "thirty-general-category-values" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 30 ;
+    cq:sparql """
+        PREFIX uax44: <https://hiltonroscoe.com/ns/gufo/uax44#>
+        SELECT DISTINCT ?value WHERE { ?value a uax44:GeneralCategoryValue }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#cq-bidi> a cq:Question ;
+    cq:id "twenty-three-bidi-class-values" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 23 ;
+    cq:sparql """
+        PREFIX uax44: <https://hiltonroscoe.com/ns/gufo/uax44#>
+        SELECT DISTINCT ?value WHERE { ?value a uax44:BidiClassValue }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#cq-deprecated> a cq:Question ;
+    cq:id "eight-deprecated-properties" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 8 ;
+    cq:sparql """
+        PREFIX uax44: <https://hiltonroscoe.com/ns/gufo/uax44#>
+        SELECT DISTINCT ?property WHERE { ?property a uax44:DeprecatedProperty }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#cq-loose-match> a cq:Question ;
+    cq:id "three-loose-match-rules" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 3 ;
+    cq:sparql """
+        PREFIX uax44: <https://hiltonroscoe.com/ns/gufo/uax44#>
+        SELECT DISTINCT ?rule WHERE { ?rule a uax44:LooseMatchRule }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#cq-seventh-type> a cq:Question ;
+    cq:id "seventh-property-type" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax44: <https://hiltonroscoe.com/ns/gufo/uax44#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax44:notAPropertyType a uax44:PropertyType ;
+    owl:differentFrom uax44:CatalogProperty, uax44:EnumerationProperty, uax44:BinaryProperty, uax44:StringValuedProperty, uax44:NumericProperty, uax44:MiscellaneousProperty .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#cq-uppercase-simple> a cq:Question ;
+    cq:id "uppercase-is-not-simple" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax44: <https://hiltonroscoe.com/ns/gufo/uax44#> .
+uax44:Uppercase a uax44:SimpleProperty .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#cq-age-numeric> a cq:Question ;
+    cq:id "age-is-not-numeric" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax44: <https://hiltonroscoe.com/ns/gufo/uax44#> .
+uax44:Age a uax44:NumericProperty .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#cq-white-space-yes> a cq:Question ;
+    cq:id "white-space-default-is-not-yes" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax44: <https://hiltonroscoe.com/ns/gufo/uax44#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax44:hasDefaultValue a owl:ObjectProperty .
+uax44:White_Space uax44:hasDefaultValue uax44:binaryYes .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#cq-thirty-first-gc> a cq:Question ;
+    cq:id "thirty-first-general-category" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax44: <https://hiltonroscoe.com/ns/gufo/uax44#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax44:notAGeneralCategory a uax44:GeneralCategoryValue ;
+    owl:differentFrom uax44:gcLu, uax44:gcLl, uax44:gcLt, uax44:gcLm, uax44:gcLo, uax44:gcMn, uax44:gcMc, uax44:gcMe, uax44:gcNd, uax44:gcNl, uax44:gcNo, uax44:gcPc, uax44:gcPd, uax44:gcPs, uax44:gcPe, uax44:gcPi, uax44:gcPf, uax44:gcPo, uax44:gcSm, uax44:gcSc, uax44:gcSk, uax44:gcSo, uax44:gcZs, uax44:gcZl, uax44:gcZp, uax44:gcCc, uax44:gcCf, uax44:gcCs, uax44:gcCo, uax44:gcCn .""" .

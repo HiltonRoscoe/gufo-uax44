@@ -1,0 +1,106 @@
+FILE references/tr44-38.html
+SECTIONS
+unicode-standard-annex-44		Unicode® Standard Annex #44
+unicode-character-database		Unicode Character Database
+summary	unicode-character-database	Summary
+status	unicode-character-database	Status
+contents	unicode-character-database	Contents
+1-introduction	unicode-character-database	1  Introduction 
+2-conformance	unicode-character-database	2  Conformance 
+2-1-simple-and-derived-properties	2-conformance	2.1  Simple and Derived Properties 
+2-1-1-simple-properties	2-1-simple-and-derived-properties	2.1.1  Simple Properties 
+2-1-2-derived-properties	2-1-simple-and-derived-properties	2.1.2  Derived Properties 
+2-1-3-properties-dependent-on-external-specifications	2-1-simple-and-derived-properties	2.1.3  Properties Dependent on External Specifications 
+2-2-use-of-default-values	2-conformance	2.2  Use of Default Values 
+2-3-stability-of-releases	2-conformance	2.3  Stability of Releases 
+2-3-1-changes-to-properties-between-releases	2-3-stability-of-releases	2.3.1  Changes to Properties Between Releases 
+2-3-2-obsolete-properties	2-3-stability-of-releases	2.3.2  Obsolete Properties 
+2-3-3-deprecated-properties	2-3-stability-of-releases	2.3.3  Deprecated Properties 
+2-3-4-stabilized-properties	2-3-stability-of-releases	2.3.4  Stabilized Properties 
+2-3-5-provisional-properties	2-3-stability-of-releases	2.3.5  Provisional Properties 
+3-documentation	unicode-character-database	3  Documentation 
+3-1-character-properties-in-the-standard	3-documentation	3.1  Character Properties in the Standard 
+3-2-the-character-property-model	3-documentation	3.2  The Character Property Model 
+3-3-nameslist-html	3-documentation	3.3  NamesList.html 
+3-4-standardizedvariants-html	3-documentation	3.4  StandardizedVariants.html 
+3-5-emoji-variation-sequences	3-documentation	3.5  Emoji Variation Sequences 
+3-6-unihan-and-uax-38	3-documentation	3.6  Unihan and UAX #38 
+3-7-utc-source-ideographs-and-uax-45	3-documentation	3.7  UTC-Source Ideographs and UAX #45 
+3-8-east-asian-scripts-and-uax-60	3-documentation	3.8  East Asian Scripts and UAX #60 
+3-9-data-file-comments	3-documentation	3.9  Data File Comments 
+3-10-obsolete-documentation-files	3-documentation	3.10  Obsolete Documentation Files 
+4-data-files	unicode-character-database	4  Data Files 
+4-1-directory-structure	4-data-files	4.1  Directory Structure 
+4-1-1-ucd-files-proper	4-1-directory-structure	4.1.1  UCD Files Proper 
+4-1-2-ucd-xml-files	4-1-directory-structure	4.1.2  UCD XML Files 
+4-1-3-charts	4-1-directory-structure	4.1.3  Charts 
+4-1-4-beta-review-considerations	4-1-directory-structure	4.1.4  Beta Review Considerations 
+4-1-5-file-directory-differences-for-early-releases	4-1-directory-structure	4.1.5  File Directory Differences for Early Releases 
+4-2-file-format-conventions	4-data-files	4.2  File Format Conventions 
+4-2-1-data-fields	4-2-file-format-conventions	4.2.1  Data Fields 
+4-2-2-code-points-and-sequences	4-2-file-format-conventions	4.2.2  Code Points and Sequences 
+4-2-3-code-point-ranges	4-2-file-format-conventions	4.2.3  Code Point Ranges 
+4-2-4-comments	4-2-file-format-conventions	4.2.4  Comments 
+4-2-5-code-point-labels	4-2-file-format-conventions	4.2.5  Code Point Labels 
+4-2-6-multiple-properties-in-one-data-file	4-2-file-format-conventions	4.2.6  Multiple Properties in One Data File 
+4-2-7-binary-property-values	4-2-file-format-conventions	4.2.7  Binary Property Values 
+4-2-8-multiple-values-for-properties	4-2-file-format-conventions	4.2.8  Multiple Values for Properties 
+4-2-9-default-values	4-2-file-format-conventions	4.2.9  Default Values 
+4-2-9-1-complex-default-values	4-2-file-format-conventions	4.2.9.1  Complex Default Values 
+4-2-10-missing-conventions	4-2-file-format-conventions	4.2.10  @missing Conventions 
+4-2-11-empty-fields	4-2-file-format-conventions	4.2.11  Empty Fields 
+4-2-12-text-encoding	4-2-file-format-conventions	4.2.12  Text Encoding 
+4-2-13-line-termination	4-2-file-format-conventions	4.2.13  Line Termination 
+4-2-14-other-conventions	4-2-file-format-conventions	4.2.14  Other Conventions 
+4-2-15-other-file-formats	4-2-file-format-conventions	4.2.15  Other File Formats 
+4-3-file-list	4-data-files	4.3  File List 
+4-4-zipped-files	4-data-files	4.4  Zipped Files 
+4-5-ucd-in-xml	4-data-files	4.5  UCD in XML 
+4-5-1-uax-42	4-5-ucd-in-xml	4.5.1  UAX #42 
+4-5-2-xml-file-list	4-5-ucd-in-xml	4.5.2  XML File List 
+5-properties	unicode-character-database	5  Properties 
+5-1-property-index	5-properties	5.1  Property Index 
+5-2-about-the-property-table	5-properties	5.2  About the Property Table 
+5-3-property-definitions	5-properties	5.3  Property Definitions 
+5-3-1-derivation-of-indic-conjunct-break	5-3-property-definitions	5.3.1  Derivation of Indic_Conjunct_Break 
+5-4-derived-extracted-properties	5-properties	5.4  Derived Extracted Properties 
+5-5-contributory-properties	5-properties	5.5  Contributory Properties 
+5-6-case-and-case-mapping	5-properties	5.6  Case and Case Mapping 
+5-7-property-value-lists	5-properties	5.7  Property Value Lists 
+5-7-1-general-category-values	5-7-property-value-lists	5.7.1  General Category Values 
+5-7-2-bidirectional-class-values	5-7-property-value-lists	5.7.2  Bidirectional Class Values 
+5-7-3-character-decomposition-mapping	5-7-property-value-lists	5.7.3  Character Decomposition Mapping 
+5-7-4-canonical-combining-class-values	5-7-property-value-lists	5.7.4  Canonical Combining Class Values 
+5-7-5-decompositions-and-normalization	5-7-property-value-lists	5.7.5  Decompositions and Normalization 
+5-7-6-properties-whose-values-are-sets-of-values	5-7-property-value-lists	5.7.6  Properties Whose Values Are Sets of Values 
+5-8-property-and-property-value-aliases	5-properties	5.8  Property and Property Value Aliases 
+5-8-1-property-aliases	5-8-property-and-property-value-aliases	5.8.1  Property Aliases 
+5-8-2-property-value-aliases	5-8-property-and-property-value-aliases	5.8.2  Property Value Aliases 
+5-9-matching-rules	5-properties	5.9  Matching Rules 
+5-9-1-matching-numeric-property-values	5-9-matching-rules	5.9.1  Matching Numeric Property Values 
+5-9-2-matching-character-names	5-9-matching-rules	5.9.2  Matching Character Names 
+5-9-3-matching-symbolic-values	5-9-matching-rules	5.9.3  Matching Symbolic Values 
+5-10-invariants	5-properties	5.10  Invariants 
+5-10-1-character-property-invariants	5-10-invariants	5.10.1  Character Property Invariants 
+5-10-2-ucd-file-format-invariants	5-10-invariants	5.10.2  UCD File Format Invariants 
+5-10-3-invariants-in-implementations	5-10-invariants	5.10.3  Invariants in Implementations 
+5-11-validation	5-properties	5.11  Validation 
+5-11-1-enumerated-and-binary-properties	5-11-validation	5.11.1  Enumerated and Binary Properties 
+5-11-2-canonical-combining-class-property	5-11-validation	5.11.2  Canonical_Combining_Class Property 
+5-11-3-unihan-properties	5-11-validation	5.11.3  Unihan Properties 
+5-11-4-other-properties	5-11-validation	5.11.4  Other Properties 
+5-11-5-validation-of-multivalued-properties	5-11-validation	5.11.5  Validation of Multivalued Properties 
+5-12-deprecation	5-properties	5.12  Deprecation 
+5-13-property-apis	5-properties	5.13  Property APIs 
+5-14-character-age	5-properties	5.14  Character Age 
+6-test-files	unicode-character-database	6  Test Files 
+6-1-normalizationtest-txt	6-test-files	6.1   NormalizationTest.txt  
+6-2-segmentation-test-files-and-documentation	6-test-files	6.2  Segmentation Test Files and Documentation 
+6-3-bidirectional-test-files	6-test-files	6.3  Bidirectional Test Files 
+7-ucd-change-history	unicode-character-database	7  UCD Change History 
+acknowledgments	unicode-character-database	 Acknowledgments 
+references	unicode-character-database	 References 
+modifications	unicode-character-database	 Modifications 
+revision-38-kw	modifications	Revision 38 [KW]
+PRODUCTIONS
+PROVISIONS

@@ -1,0 +1,479 @@
+@prefix uax44: <https://hiltonroscoe.com/ns/gufo/uax44#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax44#coverage> a owl:Ontology ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dc:title "gUFO-Unicode Character Database clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+dcterms:license a owl:AnnotationProperty .
+
+uax44:Coverage-1-introduction a cov:ClauseCoverage ;
+    cov:clauseNumber "1-introduction" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:CharacterProperty .
+
+uax44:Coverage-2-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "2-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:PropertyStatus .
+
+uax44:Coverage-2-1-simple-and-derived-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-simple-and-derived-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:SimpleProperty .
+
+uax44:Coverage-2-1-1-simple-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-1-simple-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:SimpleProperty .
+
+uax44:Coverage-2-1-2-derived-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-2-derived-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:DerivedProperty .
+
+uax44:Coverage-2-1-3-properties-dependent-on-external-specifications a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-3-properties-dependent-on-external-specifications" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This revision names no current external specification. The emoji dependency used through version 12.1 was brought into the database at version 13.0. OWL 2 DL does not state that historical version interval." .
+
+uax44:Coverage-2-2-use-of-default-values a cov:ClauseCoverage ;
+    cov:clauseNumber "2-2-use-of-default-values" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:hasDefaultValue .
+
+uax44:Coverage-2-3-stability-of-releases a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-stability-of-releases" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:ReleaseStability .
+
+uax44:Coverage-2-3-1-changes-to-properties-between-releases a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-1-changes-to-properties-between-releases" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Which assignments a later version may change is a condition on code-point tables. OWL 2 DL does not state those tables." .
+
+uax44:Coverage-2-3-2-obsolete-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-2-obsolete-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:ObsoleteProperty .
+
+uax44:Coverage-2-3-3-deprecated-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-3-deprecated-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:DeprecatedProperty .
+
+uax44:Coverage-2-3-4-stabilized-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-4-stabilized-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:StabilizedProperty .
+
+uax44:Coverage-2-3-5-provisional-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-5-provisional-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:provisional .
+
+uax44:Coverage-3-documentation a cov:ClauseCoverage ;
+    cov:clauseNumber "3-documentation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section introduces documentation files that are not the property data files. Those files are cited with their annexes." .
+
+uax44:Coverage-3-1-character-properties-in-the-standard a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-character-properties-in-the-standard" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The formal property definitions sit in the Unicode Standard, which this ontology cites and does not import." .
+
+uax44:Coverage-3-2-the-character-property-model a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-the-character-property-model" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:PropertyModel .
+
+uax44:Coverage-3-3-nameslist-html a cov:ClauseCoverage ;
+    cov:clauseNumber "3-3-nameslist-html" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "NamesList.html is a documentation listing of character names. The name of each character is the name data, and OWL 2 DL does not restate that listing." .
+
+uax44:Coverage-3-4-standardizedvariants-html a cov:ClauseCoverage ;
+    cov:clauseNumber "3-4-standardizedvariants-html" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "StandardizedVariants.html is obsolete documentation of variation sequences. The sequence table is not a property class." .
+
+uax44:Coverage-3-5-emoji-variation-sequences a cov:ClauseCoverage ;
+    cov:clauseNumber "3-5-emoji-variation-sequences" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Emoji variation sequences are documented with UTS #51, which is cited and not imported. OWL 2 DL does not restate the sequence table." .
+
+uax44:Coverage-3-6-unihan-and-uax-38 a cov:ClauseCoverage ;
+    cov:clauseNumber "3-6-unihan-and-uax-38" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Unihan properties are documented by UAX #38, which is cited and not imported. Provisional Han properties are not declared in this namespace." .
+
+uax44:Coverage-3-7-utc-source-ideographs-and-uax-45 a cov:ClauseCoverage ;
+    cov:clauseNumber "3-7-utc-source-ideographs-and-uax-45" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "UTC-source ideograph data are documented by UAX #45, which is cited and not imported." .
+
+uax44:Coverage-3-8-east-asian-scripts-and-uax-60 a cov:ClauseCoverage ;
+    cov:clauseNumber "3-8-east-asian-scripts-and-uax-60" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Non-Han ideographic data are documented by UAX #60, which is cited and not imported." .
+
+uax44:Coverage-3-9-data-file-comments a cov:ClauseCoverage ;
+    cov:clauseNumber "3-9-data-file-comments" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:FieldComment .
+
+uax44:Coverage-3-10-obsolete-documentation-files a cov:ClauseCoverage ;
+    cov:clauseNumber "3-10-obsolete-documentation-files" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The obsolete documentation files are a historical list. They are not properties of this revision." .
+
+uax44:Coverage-4-data-files a cov:ClauseCoverage ;
+    cov:clauseNumber "4-data-files" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:DataFile .
+
+uax44:Coverage-4-1-directory-structure a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-directory-structure" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The versioned public directory is a URL path layout. OWL 2 DL does not state that path tree." .
+
+uax44:Coverage-4-1-1-ucd-files-proper a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-1-ucd-files-proper" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ucd subdirectory holds the property data files already named as data-file individuals. The subdirectory path is a URL layout." .
+
+uax44:Coverage-4-1-2-ucd-xml-files a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-2-ucd-xml-files" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The XML files are the UAX #42 representation, which is cited and not imported." .
+
+uax44:Coverage-4-1-3-charts a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-3-charts" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Code charts are images of the repertoire. They are not a property assignment." .
+
+uax44:Coverage-4-1-4-beta-review-considerations a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-4-beta-review-considerations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A beta directory is an unpublished review tree. It is not the stable release this ontology pins." .
+
+uax44:Coverage-4-1-5-file-directory-differences-for-early-releases a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-5-file-directory-differences-for-early-releases" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Early releases used different directory names. OWL 2 DL does not state that historical path list." .
+
+uax44:Coverage-4-2-file-format-conventions a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-file-format-conventions" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:DataFileSyntax .
+
+uax44:Coverage-4-2-1-data-fields a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-1-data-fields" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:DataField .
+
+uax44:Coverage-4-2-2-code-points-and-sequences a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-2-code-points-and-sequences" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:CodePoint .
+
+uax44:Coverage-4-2-3-code-point-ranges a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-3-code-point-ranges" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:CodePointRange .
+
+uax44:Coverage-4-2-4-comments a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-4-comments" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:FieldComment .
+
+uax44:Coverage-4-2-5-code-point-labels a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-5-code-point-labels" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:CodePointLabelTag .
+
+uax44:Coverage-4-2-6-multiple-properties-in-one-data-file a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-6-multiple-properties-in-one-data-file" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Which column holds the property name is an order of fields on a line. OWL 2 DL does not state that order. The file that states each property is encoded." .
+
+uax44:Coverage-4-2-7-binary-property-values a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-7-binary-property-values" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:BinaryValue .
+
+uax44:Coverage-4-2-8-multiple-values-for-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-8-multiple-values-for-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:MultivaluedProperty .
+
+uax44:Coverage-4-2-9-default-values a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-9-default-values" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:hasDefaultValue .
+
+uax44:Coverage-4-2-9-1-complex-default-values a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-9-1-complex-default-values" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A complex default is a per-property formula over other properties. OWL 2 DL does not state those formulas." .
+
+uax44:Coverage-4-2-10-missing-conventions a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-10-missing-conventions" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:MissingConvention .
+
+uax44:Coverage-4-2-11-empty-fields a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-11-empty-fields" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:EmptyField .
+
+uax44:Coverage-4-2-12-text-encoding a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-12-text-encoding" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:TextEncoding .
+
+uax44:Coverage-4-2-13-line-termination a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-13-line-termination" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:LineEnding .
+
+uax44:Coverage-4-2-14-other-conventions a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-14-other-conventions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The remaining filename exceptions are special cases of particular files. They are not a second syntax." .
+
+uax44:Coverage-4-2-15-other-file-formats a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-15-other-file-formats" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "HTML, PDF, and XML files are not the semicolon data syntax. The XML form is UAX #42, which is cited and not imported." .
+
+uax44:Coverage-4-3-file-list a cov:ClauseCoverage ;
+    cov:clauseNumber "4-3-file-list" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The non-property file list is a table whose rows point at other annexes. OWL 2 DL does not restate each documentation-file row. The property-bearing files are data-file individuals." .
+
+uax44:Coverage-4-4-zipped-files a cov:ClauseCoverage ;
+    cov:clauseNumber "4-4-zipped-files" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A zip archive packages the versioned directory. The packaging is not a property assignment." .
+
+uax44:Coverage-4-5-ucd-in-xml a cov:ClauseCoverage ;
+    cov:clauseNumber "4-5-ucd-in-xml" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The XML spelling of the database is UAX #42, which is cited and not imported. It is not a second property model." .
+
+uax44:Coverage-4-5-1-uax-42 a cov:ClauseCoverage ;
+    cov:clauseNumber "4-5-1-uax-42" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "UAX #42 is the cited XML schema. This module does not import an ontology of it and does not declare its elements." .
+
+uax44:Coverage-4-5-2-xml-file-list a cov:ClauseCoverage ;
+    cov:clauseNumber "4-5-2-xml-file-list" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The XML file list is a table of UAX #42 documents. OWL 2 DL does not restate each file name." .
+
+uax44:Coverage-5-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "5-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:CharacterProperty .
+
+uax44:Coverage-5-1-property-index a cov:ClauseCoverage ;
+    cov:clauseNumber "5-1-property-index" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The property index is an alphabetical listing of the property table. The properties are encoded from the table." .
+
+uax44:Coverage-5-2-about-the-property-table a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-about-the-property-table" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:PropertyType .
+
+uax44:Coverage-5-3-property-definitions a cov:ClauseCoverage ;
+    cov:clauseNumber "5-3-property-definitions" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:CharacterProperty .
+
+uax44:Coverage-5-3-1-derivation-of-indic-conjunct-break a cov:ClauseCoverage ;
+    cov:clauseNumber "5-3-1-derivation-of-indic-conjunct-break" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The derivation of Indic_Conjunct_Break is a set formula over script and category values. OWL 2 DL does not state that formula." .
+
+uax44:Coverage-5-4-derived-extracted-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-derived-extracted-properties" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Extracted files restate properties that the property table already names. The extraction walk is not a new property." .
+
+uax44:Coverage-5-5-contributory-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "5-5-contributory-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:contributory .
+
+uax44:Coverage-5-6-case-and-case-mapping a cov:ClauseCoverage ;
+    cov:clauseNumber "5-6-case-and-case-mapping" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Case mappings are per-character strings in the case data files. OWL 2 DL does not state those mappings. The mapping properties are in the property table." .
+
+uax44:Coverage-5-7-property-value-lists a cov:ClauseCoverage ;
+    cov:clauseNumber "5-7-property-value-lists" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:PropertyValue .
+
+uax44:Coverage-5-7-1-general-category-values a cov:ClauseCoverage ;
+    cov:clauseNumber "5-7-1-general-category-values" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:GeneralCategoryValue .
+
+uax44:Coverage-5-7-2-bidirectional-class-values a cov:ClauseCoverage ;
+    cov:clauseNumber "5-7-2-bidirectional-class-values" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:BidiClassValue .
+
+uax44:Coverage-5-7-3-character-decomposition-mapping a cov:ClauseCoverage ;
+    cov:clauseNumber "5-7-3-character-decomposition-mapping" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A decomposition mapping is a per-character string. OWL 2 DL does not state those mappings. The property is in the property table." .
+
+uax44:Coverage-5-7-4-canonical-combining-class-values a cov:ClauseCoverage ;
+    cov:clauseNumber "5-7-4-canonical-combining-class-values" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Canonical combining classes are a numeric assignment for each code point. OWL 2 DL does not state that assignment table." .
+
+uax44:Coverage-5-7-5-decompositions-and-normalization a cov:ClauseCoverage ;
+    cov:clauseNumber "5-7-5-decompositions-and-normalization" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Normalization forms are defined by UAX #15, which is cited and not imported. This module does not declare a normalization form." .
+
+uax44:Coverage-5-7-6-properties-whose-values-are-sets-of-values a cov:ClauseCoverage ;
+    cov:clauseNumber "5-7-6-properties-whose-values-are-sets-of-values" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:MultivaluedProperty .
+
+uax44:Coverage-5-8-property-and-property-value-aliases a cov:ClauseCoverage ;
+    cov:clauseNumber "5-8-property-and-property-value-aliases" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:PropertyAlias .
+
+uax44:Coverage-5-8-1-property-aliases a cov:ClauseCoverage ;
+    cov:clauseNumber "5-8-1-property-aliases" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Property alias rows are the alias data file. OWL 2 DL does not restate each alias row. The alias class is encoded." .
+
+uax44:Coverage-5-8-2-property-value-aliases a cov:ClauseCoverage ;
+    cov:clauseNumber "5-8-2-property-value-aliases" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Property value alias rows are the alias data file. OWL 2 DL does not restate each alias row." .
+
+uax44:Coverage-5-9-matching-rules a cov:ClauseCoverage ;
+    cov:clauseNumber "5-9-matching-rules" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:LooseMatchRule .
+
+uax44:Coverage-5-9-1-matching-numeric-property-values a cov:ClauseCoverage ;
+    cov:clauseNumber "5-9-1-matching-numeric-property-values" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:lm1 .
+
+uax44:Coverage-5-9-2-matching-character-names a cov:ClauseCoverage ;
+    cov:clauseNumber "5-9-2-matching-character-names" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:lm2 .
+
+uax44:Coverage-5-9-3-matching-symbolic-values a cov:ClauseCoverage ;
+    cov:clauseNumber "5-9-3-matching-symbolic-values" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:lm3 .
+
+uax44:Coverage-5-10-invariants a cov:ClauseCoverage ;
+    cov:clauseNumber "5-10-invariants" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An invariant is a condition on assignments in this version and later versions. The condition ranges over the code-point tables." .
+
+uax44:Coverage-5-10-1-character-property-invariants a cov:ClauseCoverage ;
+    cov:clauseNumber "5-10-1-character-property-invariants" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Each character-property invariant is a condition on property assignments. OWL 2 DL does not state those assignment conditions one by one." .
+
+uax44:Coverage-5-10-2-ucd-file-format-invariants a cov:ClauseCoverage ;
+    cov:clauseNumber "5-10-2-ucd-file-format-invariants" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Each file-format invariant is a condition on the bytes of a data file. OWL 2 DL does not state those byte conditions." .
+
+uax44:Coverage-5-10-3-invariants-in-implementations a cov:ClauseCoverage ;
+    cov:clauseNumber "5-10-3-invariants-in-implementations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation invariant is a condition on a program that reads the database. OWL 2 DL does not state that program." .
+
+uax44:Coverage-5-11-validation a cov:ClauseCoverage ;
+    cov:clauseNumber "5-11-validation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Validation is a check that a data file matches the property model. The check walks the file." .
+
+uax44:Coverage-5-11-1-enumerated-and-binary-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "5-11-1-enumerated-and-binary-properties" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Validating an enumerated or binary property checks each listed value against the closed value set. OWL 2 DL does not state that file walk." .
+
+uax44:Coverage-5-11-2-canonical-combining-class-property a cov:ClauseCoverage ;
+    cov:clauseNumber "5-11-2-canonical-combining-class-property" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Validating Canonical_Combining_Class checks numeric classes in the data file. OWL 2 DL does not state that check." .
+
+uax44:Coverage-5-11-3-unihan-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "5-11-3-unihan-properties" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Unihan validation is specified with UAX #38, which is cited and not imported." .
+
+uax44:Coverage-5-11-4-other-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "5-11-4-other-properties" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Validation of the remaining properties walks their data files. OWL 2 DL does not state those walks." .
+
+uax44:Coverage-5-11-5-validation-of-multivalued-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "5-11-5-validation-of-multivalued-properties" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Validating a multivalued property checks a list of values on one code point. OWL 2 DL does not state that list walk." .
+
+uax44:Coverage-5-12-deprecation a cov:ClauseCoverage ;
+    cov:clauseNumber "5-12-deprecation" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:DeprecatedProperty .
+
+uax44:Coverage-5-13-property-apis a cov:ClauseCoverage ;
+    cov:clauseNumber "5-13-property-apis" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section gives informative advice about programming interfaces. It does not add a property or a file." .
+
+uax44:Coverage-5-14-character-age a cov:ClauseCoverage ;
+    cov:clauseNumber "5-14-character-age" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:Age .
+
+uax44:Coverage-6-test-files a cov:ClauseCoverage ;
+    cov:clauseNumber "6-test-files" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Test files supply cases for algorithms defined in other annexes. Those annexes are cited and not imported." .
+
+uax44:Coverage-6-1-normalizationtest-txt a cov:ClauseCoverage ;
+    cov:clauseNumber "6-1-normalizationtest-txt" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "NormalizationTest.txt supplies cases for UAX #15, which is cited and not imported. OWL 2 DL does not restate the test rows." .
+
+uax44:Coverage-6-2-segmentation-test-files-and-documentation a cov:ClauseCoverage ;
+    cov:clauseNumber "6-2-segmentation-test-files-and-documentation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Segmentation tests supply cases for the segmentation annexes, which are cited and not imported." .
+
+uax44:Coverage-6-3-bidirectional-test-files a cov:ClauseCoverage ;
+    cov:clauseNumber "6-3-bidirectional-test-files" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Bidirectional tests supply cases for UAX #9, which is cited and not imported." .
+
+uax44:Coverage-references a cov:ClauseCoverage ;
+    cov:clauseNumber "references" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax44:uax41 .
+
